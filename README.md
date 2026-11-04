@@ -1,53 +1,30 @@
-# SORA-Präsentationen v0.3.0
+# SORA-Präsentationen v1.0.0
 
-Komplette Toolchain für SORA-Wochenberichte und Referate (Klasse 11-12).
+Regel- und Informationsschicht für Kays Schulpräsentationen am AEG (Q12): Wochenberichte, Referate und Seminarvorträge in jedem Fach. Das Plugin hält fest, was eine gute Präsentation ausmacht und warum. Wie sie gebaut wird, entscheidet das Modell.
 
-## Was ist neu in v0.3.0
+## Skills
 
-Drei harte Lessons aus dem Politik-Wochenbericht KW06/2026 sind eingearbeitet:
+| Skill | Wann er lädt | Inhalt |
+|---|---|---|
+| **sora-pptx-design** | jede Präsentation, jedes Referat, jeder Wochenbericht | Ziel und Publikum, MUSS-Regeln mit Begründung, Geschmack (SOLL), Anti-Muster, Formate, Demo-Erfahrungen, Freiheitsklausel, Selbstcheck. Referenzen: Stil nach Fach, Präsentations-Tells, Formate, Demo-Erfahrungen |
+| **sora-animationen** | nur bei „mit Animationen“ (oder animiert, Motion, immersiv, 3D, Kamerafahrt) | Stufen der Bewegung, Klicksteuerung, Leistung, Barrierefreiheit, bewährte Bewegungsmuster |
+| **cowork-visuals** | Bilder, Fotos, Diagramme | Quellen und Lizenzen, Auswahl, Kennzeichnung, Einbinden, Diagramme |
 
-**1. Animations-XML neu geschrieben (`inject_clicks.py`)** — Die alte v2 produzierte ungültiges Timing-XML, das PowerPoint beim Öffnen "reparierte" und dabei alle Klick-Funktionen entfernte. v3 folgt jetzt strikt dem PowerPoint-Standard:
-- Jede Klick-Gruppe in eigenem `<p:par>`-Container mit `delay="indefinite"`
-- `prevCondLst` + `nextCondLst` im `<p:seq>` (PFLICHT)
-- Erstes Shape pro Gruppe = `clickEffect`, Rest = `withEffect`
-- Global eindeutige, aufsteigende Effect-IDs
+## Abhängigkeiten
 
-**2. Selektive Animation per `--skip`** — Nicht jede Folie braucht Animation. Standardmäßig animiert: FLOW, Cause-Effect, Mindmap, sequenzielle Icon-Karten. Standardmäßig statisch: Hero, Data-Hero, Quote, Split, Summary. CLI-Skip: `python3 inject_clicks.py in.pptx out.pptx --skip 4,5,9,10`.
+- **website-design-ultra** (Kays Plugin): `anti-slop` (prose-tells, locale-de, design-tells), `content-design`, der Copy-Linter und bei Bedarf `motion-system` und `immersive-3d`.
+- **pptx-Skill:** nur für den pptx-Fallback.
 
-**3. Echte Umlaute via `fix_umlauts.py`** — Statt ASCII-Transliteration im build.js (Sondervermoegen, Buerger, schuetzte) wird ein Wörterbuch-Replace nach dem Build gefahren. Behandelt Folien-Text UND Speaker-Notes.
+## Neu in 1.0.0
 
-## Was drin ist
+- Umbau von Code-Vorlagen zu Regeln mit Begründung. Code-Schnipsel, Koordinaten, Schriftgrößen-Tabellen und das Blob-Motiv sind gestrichen.
+- Web-Deck als Standardformat, Claude Slides und pptx als Optionen mit ihren Grenzen.
+- Animation als eigener Skill, der nur auf ausdrücklichen Wunsch lädt.
+- Anti-Slop für Text und Design angedockt, dazu eine eigene Liste präsentationstypischer Muster.
+- Stil-Startpunkte für alle Oberstufenfächer und fachübergreifende Themen.
+- Erfahrungen aus vier Demo-Decks (Oktober 2026).
+- Klassenstufe Q12.
+- Abstimmungen (Mentimeter) sind vorerst nicht enthalten.
+- `fix_umlauts.py` und `inject_clicks.py` bleiben als optionale Werkzeuge für den pptx-Fallback.
 
-**sora-pptx-design** — Design-System + 3 Helper-Scripts:
-- `inject_clicks.py` (NEU) — PowerPoint-konformes Timing-XML
-- `fix_umlauts.py` (NEU) — ae/oe/ue → ä/ö/ü Wörterbuch
-- Zusammen ergeben die Pipeline: build.js → fix_umlauts → inject_clicks → fertig
-
-**cowork-visuals** — Bildbeschaffung. Stock-Foto via Chrome-Extension (Unsplash/Pexels/Wikimedia), Native-Shape Napkin-Diagramme (Flow, Mindmap, Cause-Effect), keine KI-Bilder.
-
-## Installation
-
-Als Marketplace direkt aus diesem Repo:
-
-```
-/plugin marketplace add Kaytm93/sora-praesentationen
-/plugin install sora-praesentationen@kay-sora
-```
-
-Alternativ: wenn Claude dich fragt, ob du dieses Plugin installieren willst, drück „Annehmen". Die Skills werden dann automatisch eingehängt und beim nächsten Chat verfügbar.
-
-## Trigger
-
-Skills laden automatisch bei: *SORA, Wochenbericht, Referat, pptx erstellen, Klimapolitik, Politik-Wochenbericht, Bild, Hero-Image, Flowchart, Mindmap*.
-
-## Typischer Ablauf
-
-1. „Erstelle eine SORA-Präsentation zu [Thema]" → `sora-pptx-design` lädt automatisch
-2. Build-Script läuft → produziert pptx mit ASCII-Platzhaltern und animierbaren Shape-Namen (`g1_`, `g2_`, ...)
-3. `fix_umlauts.py` ersetzt ASCII durch echte Umlaute
-4. `inject_clicks.py --skip <statische_folien>` injiziert nur dort Klick-Reveal, wo es sinnvoll ist
-5. PPTX öffnet in PowerPoint OHNE Reparatur-Dialog
-
-## Version
-
-0.3.0 · Autor: Kay
+Autor: Kay

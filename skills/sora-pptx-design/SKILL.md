@@ -1,256 +1,133 @@
 ---
 name: sora-pptx-design
-description: Premium Design-System für SORA-Präsentationen (Wochenberichte & Referate, Klasse 11-12). Aktiviere diesen Skill IMMER zusammen mit dem pptx-Skill, wenn du eine SORA-Präsentation erstellst. Erzwingt Text-Minimalismus (Keywords statt Sätze), Oberstufen-Sprache, echte Umlaute, PowerPoint-konforme Click-to-Reveal-Animationen auf ausgewählten Folien, thematische Hero-Images, variierende Layouts (Icon-Karten, Flow, Mindmap, Split, Data-Hero, Quote) und Canva-Kompatibilität. Triggers: SORA, Wochenbericht, Präsentation, Politik, Wirtschaft, Referat, pptx erstellen.
+description: Regeln und Geschmack für Kays SORA-Schulpräsentationen am AEG (Oberstufe, Q12) – Wochenberichte, Referate und Seminarvorträge in jedem Fach, als Web-Deck, Claude Slides oder pptx. Hält fest, was eine gute Präsentation für Kay ausmacht und warum, nicht wie sie gebaut wird. Bindet die Anti-Slop-Regeln für Text und Design an und liefert Stil-Startpunkte pro Fach. Laden bei SORA, Präsentation, Referat, Wochenbericht, Folien, Deck, Vortrag, PuG, Wirtschaft, Seminar, pptx. Sagt Kay „mit Animationen“, zusätzlich sora-animationen laden.
 ---
 
-# SORA PPTX-Design v3
+# SORA-Präsentationen
 
-Premium Design-System für Schul-Oberstufen-Präsentationen. Output: pptx, die in PowerPoint ohne Reparatur-Dialog öffnet, selektiv animiert ist, und auf Canva importierbar bleibt.
+Diese Datei hält fest, was eine gute Präsentation für Kay ausmacht und warum. Wie du sie baust, entscheidest du. Code-Vorlagen, Koordinaten und Schriftgrößen-Tabellen fehlen hier absichtlich: Ein stärkeres Modell soll nicht durch alte Lösungswege ausgebremst werden.
 
-## Goldene Regel
+## 0. Was du zusätzlich lädst
 
-**Folien sind visuelle Anker, keine Vortragsmanuskripte.** Alles Gesprochene gehört in die Speaker-Notes. Auf der Folie stehen nur Keywords, Zahlen, Begriffe. Der Zuhörer soll DICH anschauen, nicht die Folie lesen.
+| Wann | Was |
+|---|---|
+| Immer, bevor du Folientext oder Notizen schreibst | `website-design-ultra:content-design` (Behauptungs-Liste, nichts erfinden, Lücken als Platzhalter) |
+| Immer, bevor du Text schreibst oder den Look festlegst | `website-design-ultra:anti-slop` mit `prose-tells.md`, `locale-de.md` und `design-tells.md`. Folien sind visuelle Arbeit, deshalb gilt design-tells hier immer |
+| Immer | [references/praesentations-tells.md](references/praesentations-tells.md): die präsentationstypischen Muster, die anti-slop nicht kennt |
+| Look festlegen | [references/fach-stile.md](references/fach-stile.md), nur den Abschnitt des Fachs bzw. Themas |
+| Format wählen oder bauen | [references/formate.md](references/formate.md) |
+| Bilder und Grafiken | `cowork-visuals` aus diesem Plugin |
+| Neues Deck konzipieren | [references/demo-erfahrungen.md](references/demo-erfahrungen.md), einmal lesen |
+| Kay sagt „mit Animationen“ (oder animiert, Motion, immersiv, 3D, Kamerafahrt) | `sora-animationen` aus diesem Plugin |
 
-## Pipeline
+Ist `website-design-ultra` nicht verfügbar, sag Kay das in einem Satz und arbeite mit `praesentations-tells.md` allein weiter.
 
-```
-build.js (pptxgenjs)  →  fix_umlauts.py  →  inject_clicks.py  →  fertig.pptx
-```
+## 1. Ziel und Publikum
 
-Drei Schritte, drei Gründe:
-1. **build.js** erzeugt die Folien mit ASCII-Text (`Sondervermoegen`, `schuetzte`) und `objectName`-Tags (`g1_card`, `g2_card`, ...)
-2. **fix_umlauts.py** ersetzt ASCII durch echte Unicode-Umlaute (ä, ö, ü, ß) in Folien UND Speaker-Notes
-3. **inject_clicks.py** injiziert PowerPoint-konformes Timing-XML nur auf den Folien, die es brauchen
+- **Vortragender:** Kay, Q12 am Albrecht-Ernst-Gymnasium Oettingen (Bayern), naturwissenschaftlicher Zweig. Auf der Titelfolie steht „Kay · Q12“.
+- **Publikum:** Mitschüler der Oberstufe, die iPads dabeihaben. Bewertet wird von der Lehrkraft.
+- **Dauer:** meist 5–10 Minuten. Ein Wochenbericht hat zwei bis drei Themen der laufenden Woche.
+- **Kay steht im Mittelpunkt.** Die Folien stützen, was er sagt. Was er sagt, gehört in die Notizen, nicht auf die Folie.
+- **Situation:** Kay präsentiert meist im Browser vom eigenen Laptop am Beamer, das Schul-WLAN ist zuverlässig. Manchmal muss er eine Datei abgeben (.pptx oder Canva).
 
-## Text-Regeln
+## 2. MUSS
 
-- **Pro Karte max. 3 Keywords.** Nicht „Die deutsche Wirtschaft wächst langsam" sondern „BIP +0,3 %".
-- **12.-Klasse-Sprache.** Fachbegriffe statt Umgangssprache: UNFCCC statt „Klimakonferenz", Fit-for-55 statt „EU-Klimapaket", NATO-Ziel 2 % statt „Rüstungsausgaben".
-- **Speaker-Notes tragen den gesprochenen Satz.** `addNotes()` pro Folie, deutsch, Du-Form nicht nötig (Kay liest sich das vorher einmal durch).
-- **Eine INTERAKTION-Zeile pro Speaker-Note.** „Daumen hoch/runter für...?", „Schätzt mal: ...?", „Diskutiert kurz mit Nachbarn: ...?"
-- **Alle Umlaute und ß sind Pflicht.** Keine ae/oe/ue-Transliterationen auf der finalen Folie. Transliteration im build.js ist OK, solange `fix_umlauts.py` danach läuft.
+Diese Regeln gelten immer. Die Freiheitsklausel in Abschnitt 7 hebt sie nicht auf.
 
-## Layout-Katalog (wähle variierend)
+1. **Nichts erfinden.** Jede Zahl, jedes Zitat und jede Aussage über reale Personen braucht eine Quelle. Fehlt ein Fakt, steht auf der Folie ein sichtbarer Platzhalter wie `[Zahl fehlt: BIP Q3]`, und du nennst ihn in der Antwort an Kay. Recherchiere Aktuelles (Zinsen, Kurse, Wahlen, Ämter, Termine) vor dem Schreiben, auch wenn du es zu kennen glaubst. Widersprechen sich Quellen, nimm die Primärquelle oder nenne beide.
+   *Grund:* Die Lehrkraft fragt nach. Eine erfundene Zahl kostet Kay mehr als eine offene Lücke.
+2. **Quelle und Stand auf jeder Inhaltsfolie.** In der Fußzeile stehen Medium oder Institution und Datum, bei Daten zusätzlich Einheit, Bezug und Stand. Eigene Rechnungen kennzeichnest du als solche. Am Ende kommt eine Quellenfolie mit allen Texten, Daten und Bildurhebern.
+   *Grund:* Nachprüfbarkeit ist Teil der Bewertung.
+3. **Bildrechte.** Nur frei lizenzierte Bilder, keine Porträts von Politikern aus dem Netz, keine KI-generierten Fotos. Symbolbilder heißen auf der Folie „Symbolbild“, alte Fotos tragen ihr Jahr. Urheber stehen auf der Bildzeile und auf der Quellenfolie. Details in `cowork-visuals`.
+   *Grund:* Urheberrecht und Ehrlichkeit gegenüber dem Publikum.
+4. **Ausgewogenheit bei strittigen Themen.** Stelle die wichtigsten Positionen fair und mit Namen ihrer Vertreter dar. Kays eigene Meinung steht nur auf einer klar markierten Folie („Meine Einschätzung“). Formulierst du sie vor, sag Kay, dass er sie prüfen oder ersetzen soll.
+   *Grund:* Beutelsbacher Konsens (Überwältigungsverbot, Kontroversität). Er gilt im Politikunterricht und wird in der Bewertung erwartet.
+5. **Echte deutsche Typografie.** ä, ö, ü, ß, „Anführungszeichen“, Halbgeviertstrich mit Leerzeichen, Dezimalkomma, geschütztes Leerzeichen vor % und Einheiten („3,8 %“). Prüfe das gerenderte Ergebnis, nicht nur den Quelltext.
+   *Grund:* Transliterationen und Zeichensalat wirken nachlässig.
+6. **Kay steuert jede Bewegung.** Nichts läuft von selbst: kein automatisches Weiterschalten und keine Animation, die ohne Klick Inhalte nachschiebt. Zurückschalten stellt den vorherigen Zustand korrekt wieder her. Ohne „mit Animationen“ deckt ein Klick Inhalte nur auf (Einblenden, ruhiger Folienwechsel), ohne Bewegungsdramaturgie.
+   *Grund:* Kay redet über die Folie und darf nie von ihr überholt werden.
+7. **Notizen zu jeder Folie.** Sie enthalten den gesprochenen Text in Kays Sprechsprache (Oberstufe, kurze Sätze, kein Lehrbuchton). An jeder Stelle, an der er weiterschaltet, steht „Klick:“. Dazu kommt eine Zeile INTERAKTION: Handzeichen, Schätzfrage, kurzer Austausch mit dem Nachbarn oder Daumen hoch/runter.
+   *Grund:* Kay liest die Notizen vorher einmal durch. Die Klick-Marken halten Reden und Folie synchron.
+8. **Lesbar im Klassenzimmer.** Text muss aus der letzten Reihe am Beamer lesbar sein, Kontraste müssen auch auf einem blassen Beamer reichen (Richtwert WCAG AA). Information steckt nie nur in einer Farbe.
+   *Grund:* Beamer schlucken Kontrast und Farbe.
+9. **Bedienbar ohne Maus.** Pfeiltasten, Leertaste und Bild auf/ab (Presenter-Fernbedienung) schalten vor und zurück.
+   *Grund:* Kay steht nicht am Laptop.
 
-| Layout | Wann | Animation? |
+## 3. SOLL
+
+Das ist Kays Geschmack. Überschreib ihn, wenn du einen besseren Weg siehst (Abschnitt 7).
+
+- **Der Look folgt Fach und Thema.** Ein Deck hat eine Richtung. Das dunkle, „edle“ Blau passt zu Informatik, nicht zu PuG. Startpunkte stehen in `fach-stile.md`.
+- **Eine eigene Idee pro Deck.** Wähle ein Motiv aus der Welt des Themas, führe es auf der Titelfolie ein, lass es wiederkehren und greif es im Fazit oder Ausblick auf. Beispiele, die Kay gefallen haben: der Entscheidungsbaum (Referat Entscheidungsmodelle) und die Kurstafel „Zahlen der Woche“ (Wirtschaft KW 44).
+- **Bilder statt Textwüsten.** Jedes Thema bekommt einen Opener mit Vollbild-Foto und großer Schlagzeile. Ein Bild zeigt den Gegenstand selbst, keine Metapher.
+- **Eine Idee pro Folie, der Titel ist die Aussage.** „Zweimal erhöht, jetzt eine Pause“ statt „EZB-Zinspolitik“.
+- **Zahlen als Bild.** Eine große Zahl mit Bezug, ein maßstabsgetreues Diagramm oder ein Vergleich, der die Größe greifbar macht. Keine Zahl als Stichpunkt.
+- **Das Layout folgt dem Inhalt.** Eine Zeitfolge wird ein Zeitstrahl, ein Vergleich eine Gegenüberstellung mit gemeinsamem Maßstab, eine Ursache eine Kette, Positionen ein Spektrum. Folien derselben Art dürfen gleich aussehen, aber nicht jede Folie gleich.
+- **Wenig Text auf der Folie:** Stichworte, Zahlen, Begriffe. Fachbegriffe der Oberstufe sind erwünscht und werden beim ersten Auftreten in den Notizen erklärt.
+- **Interaktives Element, wenn es etwas erklärt,** das statisch nicht geht: eine Live-Demo, ein Regler, ein Rechner. Kay bedient es selbst.
+- **Konkreter Schluss.** Nächste Termine, eine offene Frage oder Kays markierte Einschätzung, gefolgt von der Quellenfolie.
+- **Farben und Schriften aus `fach-stile.md` sind Startpunkte,** keine Vorgaben.
+
+## 4. Anti-Muster
+
+Die vollständige Liste mit Ersatz steht in `praesentations-tells.md`. Die häufigsten:
+
+| Muster | Warum es stört |
+|---|---|
+| Zwei Listen nebeneinander (Pro/Contra) als Standardfolie | austauschbar, das Publikum liest statt zuzuhören |
+| Jede Folie eine Stichpunktliste | Kay wird zum Vorleser |
+| Gleiches Kartenraster auf jeder Folie | keine Hierarchie, wirkt generiert |
+| Fazit-Floskeln, „Fragen?“- oder „Danke“-Folie | Ende ohne Inhalt, verschenkt den letzten Eindruck |
+| Handschlag-, Glühbirnen- oder Puzzle-Stockfotos | sagen nichts über das Thema |
+| Alles animiert | Bewegung verliert ihre Bedeutung, Kay wartet auf die Folie |
+| Ein Look für alle Fächer | das Deck könnte jedes Thema sein |
+
+## 5. Formate
+
+| Format | Wann | Grenze |
 |---|---|---|
-| **Hero-Image** (Titel-Folie) | Folie 1, thematisches Foto mit Darkening-Overlay | NEIN |
-| **FLOW** (Zeitstrahl mit Pfeilen) | historische Entwicklung, Schritt-für-Schritt | JA, sequenziell |
-| **Icon-Karten 2x2 oder 1x4** | Themen-Übersicht, Versprechen, Kategorien | JA, pro Karte |
-| **Status-Ampel (grün/gelb/rot)** | Bilanz, Realitäts-Check, Bewertung | NEIN (Zusammenschau) |
-| **Data-Hero** (Donut/Balken + zentrale Zahl) | Umfrage-Ergebnis, einzelne harte Zahl | NEIN |
-| **Cause-Effect Domino** | Warum-Ketten, Ursache-Folge | JA, sequenziell |
-| **SPLIT** (zwei Spalten pro/contra) | Entscheidung, Abwägung, Dialektik | NEIN (alles auf Blick) |
-| **QUOTE** (dunkel, großes Zitat) | Abschluss-Wirkung, Experten-Meinung | NEIN (Zitat wirkt sofort) |
-| **IMPACT** (dunkler Hintergrund, ein Satz) | Kernaussage, Abschluss | NEIN |
-| **Mindmap / Cluster** | Begriffs-Netz, Abhängigkeiten | JA, Äste nacheinander |
+| **Web-Deck als Artifact** (Standard) | Kay präsentiert im Browser; Live-Demos, eigener Look | braucht Internet, keine fremden Einbettungen |
+| **Claude Slides** | Kay will selbst editieren, oder es braucht eine Datei ohne Interaktion | eingebettete Elemente nicht anklickbar, beim Export Standbilder |
+| **pptx** (Fallback) | Datei muss abgegeben oder in Canva weiterbearbeitet werden | Animationen gehen in Canva verloren |
 
-**Regel: mindestens 6 verschiedene Layouts in 10 Folien.** Monotonie ist der Tod von Präsentationen.
+Ohne Angabe baust du das Web-Deck. Details, Bedienanforderungen und die Werkzeuge für pptx stehen in `formate.md`.
 
-## Animations-Granularität
+## 6. Erfahrungen aus den Demos
 
-**Der Vortragende darf nie von seinen eigenen Folien überholt werden.** Jede Klick-Gruppe wartet auf User-Klick (`delay="indefinite"`). Nie Auto-Advance.
+Die wichtigsten Punkte, ausführlich in `demo-erfahrungen.md`:
 
-**Wann mehrere Klicks pro Folie:**
-- FLOW: ein Klick pro Station, Pfeil gehört zur nachfolgenden Station
-- Cause-Effect: ein Klick pro Schritt
-- Icon-Karten mit eigenständigen Themen: ein Klick pro Karte
-- Mindmap: ein Klick pro Ast
+- Gefallen hat: Titelmotiv, das wiederkehrt; eine Live-Demo, die Kay Schritt für Schritt steuert; Datenfolien, die sich Station für Station aufbauen; Themen-Opener mit Vollbild-Foto; ein Fazit, das das Motiv aufgreift; die Quellenfolie.
+- Nicht gepasst: Split-Folien, schwache Fazitfolien, zu wenige Bilder, das dunkle Blau bei PuG, ruckelnde 3D-Flüge.
+- Bilder: Wikimedia blockiert Anfragen aus der Cloud-Umgebung, Unsplash funktioniert.
 
-**Wann ALLES zusammen einblenden (= kein `g<N>_`-Prefix):**
-- Hero/Titel-Folie: statisch, kein Klick nötig
-- Data-Hero: Donut + zentrale Zahl wirken gemeinsam
-- Quote: das Zitat muss sofort da sein, um zu wirken
-- Split: Pro und Contra müssen parallel sichtbar sein für Vergleich
-- Summary / Realitäts-Check: Überblick, keine Dramaturgie
+## 7. Freiheitsklausel
 
-**Selektiver Skip beim Injizieren:**
-```bash
-python3 inject_clicks.py in.pptx out.pptx --skip 4,5,9,10
-```
+Wenn du einen besseren Weg siehst, nimm ihn und begründe kurz. Das gilt für Abschnitt 3, für Formate, Stil und Technik. Abschnitt 2 bleibt bestehen.
 
-## Farbpaletten
+## 8. Empfohlener Ablauf
 
-**Palette A — Politik** (ernst, staatstragend):
-- `#1A2E5A` (Navy) — Titel, Headlines
-- `#C8102E` (Accent-Red) — Akzentlinien, Badges, Warnungen
-- `#F5F4F0` (Cream) — Hintergrund
-- `#E8E6DF` (Card-Soft) — Card-Background
-- `#2E7D32` (Ok-Green) — Status OK
-- `#F9A825` (Warn-Amber) — Status WIP
+1. Thema, Fach, Anlass (Wochenbericht, Referat, Seminar) und Vortragsdatum klären. Fehlt das Fach, frag kurz nach.
+2. Recherchieren und eine Behauptungs-Liste führen (Aussage, Quelle, Stand).
+3. Kay das Konzept in wenigen Zeilen schicken: Look, Motiv, Folienfolge, offene Punkte. Danach weiterbauen, ohne auf Freigabe zu warten.
+4. Bilder beschaffen, dann bauen.
+5. Einmal rendern und ansehen, den Copy-Linter laufen lassen und den Selbstcheck durchgehen.
+6. Übergeben: eine kurze Zusammenfassung, Bedienhinweise, alle Platzhalter und Termine, nach denen sich Zahlen ändern können.
 
-**Palette B — Wirtschaft** (sachlich, zahlengetrieben):
-- `#0A2540` (Deep-Blue)
-- `#00A693` (Teal)
-- `#F4E7D3` (Warm-Cream)
-- `#E85D04` (Accent-Orange) für negative Werte
+## 9. Selbstcheck
 
-**Palette C — Klima/Umwelt**:
-- `#1B4332` (Forest)
-- `#2D6A4F` (Mid-Green)
-- `#E9F5EC` (Light-Green)
-- `#D62828` (Alert-Red)
+- Könnte Kay jede Zahl auf Nachfrage der Lehrkraft belegen? Steht auf jeder Inhaltsfolie Quelle und Stand?
+- Würde das Deck mit dem Look eines anderen Fachs genauso funktionieren? Dann ist der Look zu beliebig.
+- Gibt es eine Idee, die nur dieses Thema hat, und kommt sie am Ende wieder?
+- Läuft irgendetwas ohne Kays Klick? Stellt Zurückschalten jede Folie richtig wieder her?
+- Gibt es eine Folie, die nur aus einer Liste besteht, oder ein Bild, das nur dekoriert?
+- Sind bei strittigen Themen alle wichtigen Positionen dabei, und ist Kays Meinung als solche markiert?
+- Stimmen Umlaute, Anführungszeichen und Dezimalkommas im gerenderten Deck?
+- Steht „Kay · Q12“ auf der Titelfolie?
+- Hat jede Folie Notizen mit Klick-Marken und einer Zeile INTERAKTION?
+- Hat der Copy-Linter von website-design-ultra PASS gemeldet, und hast du die Muster ohne Regel-ID (Fazit-Floskel, Synonym-Wechsel) selbst gelesen?
+- Stehen alle Platzhalter in deiner Antwort an Kay?
 
-## Typografie
+## 10. Werkzeuge
 
-```js
-const F = {
-  TITLE: "Georgia",    // Serif für Titel (klassisch, lesbar, in PowerPoint + Canva vorhanden)
-  BODY:  "Calibri"     // Sans-Serif für Fließtext (Standard-Font, rendert überall)
-};
-```
-
-**Titel-Fontsize-Ladder** (abhängig von Länge):
-- ≤ 20 Zeichen → 36pt
-- 21-30 Zeichen → 30pt
-- 31-40 Zeichen → 26pt
-- > 40 Zeichen → 22pt (und Titel umformulieren!)
-
-**Immer `charSpacing: 1`** auf Titeln (in pptxgenjs-Einheit, ≈ 0.1em). Ohne fühlt sich Georgia-Spacing zu eng an.
-
-## Hero-Image-Pattern (Folie 1)
-
-```js
-// Hintergrundbild vollflächig
-s.addImage({ path: "assets/hero.jpg", x: 0, y: 0, w: 10, h: 5.625, sizing: { type: "cover", w: 10, h: 5.625 } });
-// Darkening-Overlay (Navy 70% transparent)
-s.addShape(pres.shapes.RECTANGLE, {
-  x: 0, y: 0, w: 10, h: 5.625,
-  fill: { color: "1A2E5A", transparency: 30 },
-  line: { color: "1A2E5A", transparency: 100 }
-});
-// Großer Titel, Serif, white
-s.addText("THEMA.", {
-  x: 0.5, y: 1.8, w: 9, h: 1.8,
-  fontFace: "Georgia", fontSize: 72, color: "FFFFFF",
-  bold: true, align: "left", charSpacing: 1
-});
-// Subline
-s.addText("Was bedeutet das eigentlich?", {
-  x: 0.5, y: 3.5, w: 9, h: 0.7,
-  fontFace: "Georgia", fontSize: 28, color: "F5F4F0",
-  italic: true, align: "left"
-});
-// Akzentlinie + Datumszeile + Eyebrow siehe titleBlock()
-```
-
-## Titel-Block mit Akzentlinie
-
-```js
-function titleBlock(s, title, opts) {
-  opts = opts || {};
-  var size = opts.size || (title.length <= 20 ? 36 : title.length <= 30 ? 30 : title.length <= 40 ? 26 : 22);
-  // Eyebrow (oberhalb)
-  if (opts.eyebrow) {
-    s.addText(opts.eyebrow, {
-      x: 0.5, y: 0.25, w: 9, h: 0.3,
-      fontFace: "Calibri", fontSize: 11, color: "8A8A8A",
-      bold: true, charSpacing: 3, align: "left"
-    });
-  }
-  // Titel
-  s.addText(title, {
-    x: 0.5, y: 0.55, w: 9, h: 0.9,
-    fontFace: "Georgia", fontSize: size, color: "1A2E5A",
-    bold: true, align: "left", charSpacing: 1
-  });
-  // Akzentlinie (dynamisch unter Titel, nicht auf fester y)
-  s.addShape(pres.shapes.RECTANGLE, {
-    x: 0.5, y: 0.55 + (size / 72) + 0.05, w: 1.2, h: 0.05,
-    fill: { color: "C8102E" }, line: { color: "C8102E" }
-  });
-}
-```
-
-## Blob-Motif (Hintergrunds-Deko)
-
-Dezente Navy-Kreise in oberer rechter + unterer linker Ecke. NICHT auf Hero-Folien. Auf allen Content-Folien.
-
-```js
-function blobMotif(s, variant) {
-  var col = variant === "dark" ? "0F1C3A" : "1A2E5A";
-  s.addShape(pres.shapes.OVAL, {
-    x: 8.5, y: -1, w: 3, h: 3,
-    fill: { color: col, transparency: variant === "dark" ? 0 : 60 },
-    line: { color: col, transparency: 100 }
-  });
-  s.addShape(pres.shapes.OVAL, {
-    x: -0.8, y: 4.3, w: 2.5, h: 2.5,
-    fill: { color: col, transparency: 70 },
-    line: { color: col, transparency: 100 }
-  });
-}
-```
-
-## Wort-Wrap-Schutz
-
-**Problem:** Lange deutsche Wörter (Unterzeichnet, Ordnungskollaps, Sondervermögen) brechen in schmalen Karten um und zerreißen das Layout.
-
-**Regeln:**
-1. Wenn ein Wort > 12 Zeichen und Karten-Breite < 3.0 Zoll → entweder Wort shortnen (Signiert statt Unterzeichnet) ODER Font reduzieren
-2. FLOW-Stationen sollten 2-Wörter-Keywords haben, nicht 1-Wort-Komposita
-3. Bei Icon-Karten 1x3 (nur 3 Karten in einer Reihe): Card-Width mindestens 2.8 Zoll, Font max 22pt
-
-**Quick-Check:** Nach jedem Build die PDF-Preview rendern lassen (soffice → pdftoppm) und bei jeder Folie scannen ob irgendwo ein Wort zweigeteilt ist.
-
-## Footer / Quellenangabe
-
-Unter jeder Content-Folie (nicht Hero, nicht Impact):
-```js
-function footerSource(s, txt) {
-  s.addText(txt, {
-    x: 0.5, y: 5.3, w: 9, h: 0.25,
-    fontFace: "Calibri", fontSize: 9, color: "9B9B9B",
-    italic: true, align: "left", margin: 0
-  });
-}
-```
-
-Inhalt: `"Quelle: [Institution] [Jahr]  ·  KW [NR] • Folie [N]"`
-
-## Canva-Kompatibilität
-
-- **Nur native Shapes** (RECTANGLE, ROUNDED_RECTANGLE, OVAL, RIGHT_ARROW, DOWN_ARROW, TRIANGLE). Keine Custom-Paths.
-- **Standard-Fonts** (Georgia, Calibri, Arial). Keine exotischen Web-Fonts.
-- **Keine Gruppen** (pptxgenjs hat `addGroup` nicht — gut so).
-- **Keine Master-Layouts.** Alles auf der einzelnen Folie, damit Canva sie einzeln editierbar hält.
-- **Bilder als JPG/PNG eingebettet**, nicht verlinkt.
-
-## QA-Checkliste vor Abgabe
-
-- [ ] Folie 1 Hero-Image nicht verzerrt, Text lesbar (Weiß auf Dark-Overlay)
-- [ ] Mindestens 6 verschiedene Layouts in 10 Folien
-- [ ] Keine Wortumbrüche in schmalen Karten
-- [ ] Alle Umlaute gerendert (keine „ae"/„oe"/„ue" sichtbar)
-- [ ] Titel läuft nicht in Blob hinein (Titel-Fontsize-Ladder beachten)
-- [ ] Footer-Source-Text überlappt nicht mit Content
-- [ ] Animationen NUR auf Folien, die es brauchen (FLOW, Cause-Effect, sequenzielle Icon-Karten)
-- [ ] PowerPoint öffnet ohne „muss repariert werden"-Dialog
-- [ ] Speaker-Notes pro Folie vorhanden, mit INTERAKTION-Vorschlag
-- [ ] Quellen-Angabe pro Folie (Institution + Jahr)
-
-## Pipeline-Commands
-
-```bash
-# 1. Build
-cd project_dir
-node build.js   # erzeugt z.B. sicherheit.pptx mit ASCII
-
-# 2. Umlaute
-python3 /pfad/zu/fix_umlauts.py sicherheit.pptx sicherheit_umlaut.pptx
-
-# 3. Selektive Animation
-python3 /pfad/zu/inject_clicks.py sicherheit_umlaut.pptx sicherheit_final.pptx --skip 4,5,9,10
-
-# 4. Visual QA
-soffice --headless --convert-to pdf sicherheit_final.pptx
-pdftoppm -jpeg -r 100 sicherheit_final.pdf qa/slide
-# → qa/slide-01.jpg ... qa/slide-10.jpg zum Durchschauen
-```
-
-## Scripts im Skill
-
-- `inject_clicks.py` — Click-to-Reveal-Animations-Injector, PowerPoint-konform
-- `fix_umlauts.py` — ASCII → Umlaute mit deutschem Wörterbuch (Folien + Speaker-Notes)
-
-Beide sind idempotent (mehrfach ausführbar ohne Schaden) und funktionieren auf jeder pptxgenjs-Ausgabe, solange Shapes den `g<N>_name`-Objektnamen tragen.
+- **Copy-Linter:** `scripts/lint-copy.mjs` im Plugin website-design-ultra, mit `--path` auf den Ordner mit dem Deck. Er erkennt deutsche Texte selbst. Ein PASS heißt nur, dass keine katalogisierten Muster gefunden wurden.
+- **`fix_umlauts.py` und `inject_clicks.py`** in diesem Skill-Ordner sind optionale Hilfen für den pptx-Fallback. Wann sie nützen, steht in `formate.md`.

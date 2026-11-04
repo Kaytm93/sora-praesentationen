@@ -1,18 +1,18 @@
 {
   "name": "sora-praesentationen",
-  "version": "0.3.0",
-  "description": "Komplette Toolchain für SORA-Wochenberichte und Referate (Klasse 11-12): Design-System mit echten Umlauten, PowerPoint-konforme Click-to-Reveal-Animationen, selektive Animations-Granularität und Canva-Kompatibilität.",
+  "version": "1.0.0",
+  "description": "Regel- und Informationsschicht für Kays Schulpräsentationen am AEG (Q12): was eine gute Präsentation ausmacht und warum, Stil nach Fach, Anti-Slop für Text und Design, Animationen nur auf Wunsch, Bildrechte und Formate (Web-Deck, Claude Slides, pptx).",
   "author": {
     "name": "Kay"
   },
   "keywords": [
     "sora",
     "presentation",
-    "pptx",
+    "praesentation",
     "schule",
     "wochenbericht",
     "referat",
-    "politik",
-    "wirtschaft"
+    "animation",
+    "anti-slop"
   ]
 }

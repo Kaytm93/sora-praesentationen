@@ -4,18 +4,27 @@
     "name": "Kay"
   },
   "metadata": {
-    "description": "Marketplace mit dem SORA-Praesentationen-Plugin (Wochenberichte & Referate, Klasse 11-12)."
+    "description": "Marketplace mit dem SORA-Präsentationen-Plugin (Schulpräsentationen am AEG, Q12)."
   },
   "plugins": [
     {
       "name": "sora-praesentationen",
       "source": "./",
-      "description": "Komplette Toolchain fuer SORA-Wochenberichte und Referate: Design-System mit echten Umlauten, PowerPoint-konforme Click-to-Reveal-Animationen, selektive Animations-Granularitaet und Canva-Kompatibilitaet.",
-      "version": "0.3.0",
+      "description": "Regel- und Informationsschicht für Kays Schulpräsentationen am AEG (Q12): Stil nach Fach, Anti-Slop für Text und Design, Animationen nur auf Wunsch, Bildrechte und Formate (Web-Deck, Claude Slides, pptx).",
+      "version": "1.0.0",
       "author": {
         "name": "Kay"
       },
-      "keywords": ["sora", "presentation", "pptx", "schule", "wochenbericht", "referat", "politik", "wirtschaft"]
+      "keywords": [
+        "sora",
+        "presentation",
+        "praesentation",
+        "schule",
+        "wochenbericht",
+        "referat",
+        "animation",
+        "anti-slop"
+      ]
     }
   ]
 }

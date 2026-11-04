@@ -1,354 +1,59 @@
 ---
 name: cowork-visuals
-description: Beschafft und generiert Bilder & Grafiken für Präsentationen, Dokumente und Reports in Cowork. Nutzt Chrome-Extension für Stock-Fotos (Unsplash/Pexels/Wikimedia), baut Napkin-Style-Diagramme (Flow, Mindmap, Prozess) direkt als PPTX-Shapes und kann auch napkin.ai live ansteuern. Triggert auf — Bild, Foto, Grafik, Diagramm, Mindmap, Flowchart, Illustration, Hintergrundbild, Hero-Image, Napkin, Unsplash, Pexels, Wikimedia, visualisieren.
+description: Regeln für Bilder und Grafiken in Kays Präsentationen, Dokumenten und Reports – woher frei lizenzierte Fotos kommen, wie man sie auswählt, kennzeichnet und einbindet und wann ein selbst gebautes Diagramm besser ist als ein Foto. Triggert auf Bild, Foto, Grafik, Diagramm, Mindmap, Flowchart, Illustration, Hintergrundbild, Hero-Image, Titelbild, Napkin, Unsplash, Pexels, Wikimedia, visualisieren.
 ---
 
-# cowork-visuals
+# Bilder und Grafiken
 
-Findet, lädt und generiert Bilder & Grafiken für Präsentationen / Dokumente.
-Zusammen mit `pptx`, `sora-pptx-design` oder `docx` verwenden.
+Ein Bild auf einer SORA-Folie zeigt den Gegenstand des Themas: den Ort, das Objekt, die Tätigkeit. Es dekoriert nicht. Wenn sich kein passendes, frei lizenziertes Bild findet, ist eine gute Grafik oder eine ruhige Typo-Folie besser als ein beliebiges Stockfoto.
 
----
+## 1. Quellen
 
-## Entscheidungs-Matrix: Welche Methode wann?
+| Quelle | Wofür | Lizenz und Nennung |
+|---|---|---|
+| **Unsplash** | Orte, Objekte, Stimmungen, Opener-Fotos | Unsplash-Lizenz, frei nutzbar. Nennung von Fotograf und Unsplash ist bei SORA Pflicht (Quellenfolie). „Unsplash+“ (kostenpflichtig) und gesponserte Treffer ausschließen |
+| **Pexels** | wie Unsplash | Pexels-Lizenz, frei; Nennung wie bei Unsplash |
+| **Wikimedia Commons** | konkrete Orte, Ereignisse, historische Fotos, Kunstwerke | Lizenz pro Datei prüfen: gemeinfrei, CC BY oder CC BY-SA. Urheber und Lizenz nennen |
+| **Kays eigene Fotos** | Schule, Region, Experimente | Kay nennen |
 
-| Bedarf | Methode |
-|--------|---------|
-| Titel-Hero-Foto (Windräder, Protest, Stadt) | **1. Stock-Foto via Chrome** |
-| Historisches Foto, Politiker, Ereignis | **1. Stock-Foto via Chrome (Wikimedia bevorzugt)** |
-| Prozess, Flow, Ursache-Wirkung-Diagramm | **2. Napkin-Style nativ in PPTX** |
-| Mindmap, Begriffsnetz | **2. Napkin-Style nativ in PPTX** |
-| "Premium-polishes" Diagramm | **3. napkin.ai live via Chrome** |
-| Symbol / Icon (klein, funktional) | **2. Nativ als Unicode / Shape** (kein Skill nötig) |
+**Nicht verwenden:** Treffer aus der Google-Bildersuche ohne geprüfte Lizenz, Pinterest, Agenturfotos (dpa, Reuters, AP, Getty), Porträts von Politikern aus dem Netz, KI-generierte Fotos.
 
-**Faustregel:** Erst Methode 2 versuchen (schnell, konsistent, Canva-kompatibel). Nur wenn das Ergebnis nicht reicht → Methode 3. Methode 1 immer für Hero-Fotos.
+**Technische Erfahrungen (Oktober 2026):**
+- Unsplash-Suchseiten lassen sich lesen (Fotograf, Fotoseite, Bildadresse). Die Bilddatei lässt sich über images.unsplash.com in passender Breite laden.
+- Wikimedia Commons hat Anfragen aus der Cloud-Umgebung blockiert (HTTP 429). Versuch es dann nicht über Umwege. Hol das Bild über Kays Chrome, wenn die Erweiterung verbunden ist, bitte Kay darum oder weiche auf Unsplash aus.
+- Bildunterschriften auf Unsplash nennen oft keinen Ort. Sieh dir das Bild an, bevor du es als einen bestimmten Ort ausgibst. Ist der Ort nicht sicher, ist es ein Symbolbild.
 
----
+## 2. Auswahl
 
-## Methode 1 — Stock-Foto via Chrome Extension
+- **Konkret statt Metapher:** das Gebäude, die Anlage, der Fluss, nicht Handschlag, Glühbirne oder Schachfigur.
+- **Platz für die Schlagzeile:** Ein Opener-Foto braucht eine ruhige Fläche und einen Ausschnitt, der im 16:9-Format trägt.
+- **Scharf genug für den Beamer:** Vollbilder mindestens 1920 px breit.
+- **Eine Bildsprache pro Deck:** ähnliche Farbtemperatur, Tageszeit und Distanz.
+- **Ehrlich datiert:** Stimmen Ort und Zeit mit der Aussage überein? Alte Bilder tragen ihr Jahr, Symbolbilder heißen so.
+- **Menschen:** keine erkennbaren Privatpersonen im Vordergrund ohne Grund; bei Gewalt, Krieg und Leid zurückhaltend und mit Einordnung.
 
-### Wann
-Titelfolien-Hintergrund, Themen-Bebilderung (Klima → Windräder; Krieg → Trümmer; Wirtschaft → Börse).
+## 3. Kennzeichnung
 
-### Quellen (in dieser Reihenfolge versuchen)
-1. **Unsplash** (`unsplash.com/s/photos/<query>`) — Free-to-use-Lizenz, beste Ästhetik
-2. **Pexels** (`pexels.com/search/<query>/`) — Ähnlich, oft mehr Auswahl
-3. **Wikimedia Commons** (`commons.wikimedia.org/w/index.php?search=<query>`) — Für historische Fotos, Politiker, spezifische Ereignisse
+- **Auf der Folie:** eine kurze Bildzeile mit Was, Urheber und Quelle bzw. Lizenz, bei Bedarf mit dem Vermerk „Symbolbild“.
+- **Auf der Quellenfolie:** alle Bilder mit Urheber und Plattform bzw. Lizenz.
 
-### Ablauf
+## 4. Einbinden je Format
 
-```
-1. request_access für Chrome (Tier = read, Extension nötig für Klicks)
-2. mcp__Claude_in_Chrome__navigate → Unsplash mit Such-Query
-3. mcp__Claude_in_Chrome__read_page → Thumbnails & Alt-Texte lesen
-4. Besten Treffer wählen (hochaufgelöst, thematisch passend, gute Komposition)
-5. Auf Download-Button klicken (Unsplash gibt direkte JPG-URL)
-6. Via Bash: curl -sL "<URL>" -o assets/hero.jpg
-7. In PPTX einbauen mit sizing: { type: "cover", w, h }
-8. Dunkler Overlay darüber (für Text-Kontrast) — siehe Code unten
-```
+- **Web-Deck als Artifact:** Externe Bildadressen werden blockiert, Bilder deshalb einbetten und komprimieren (Vollbild etwa 100–300 KB, Gesamtdeck unter 16 MB).
+- **Claude Slides:** Bilder als Asset hochladen.
+- **pptx und Canva:** Bilder einbetten, nicht verlinken.
 
-### Such-Queries — Tipps für Schul-Themen
+## 5. Diagramme und Grafiken
 
-| Thema | Effektiver Query |
-|-------|------------------|
-| Klimapolitik | "wind turbine dusk" / "climate protest" / "melting ice" |
-| Haushalt / Finanzen | "euro coins" / "german parliament" / "budget chart" |
-| Verteidigung | "soldiers silhouette" / "nato flag" / "military parade" |
-| Demokratie / Wahlen | "ballot box" / "bundestag hall" / "hand voting" |
-| Außenpolitik | "diplomatic handshake" / "un general assembly" |
-| Migration | "border fence dusk" / "refugee tent" |
-| Digitalisierung | "server room blue" / "fiber optic" |
+- **Daten:** aus echten Werten maßstabsgetreu selbst bauen, mit beschrifteten Achsen, Einheit, Stand und Quelle. Eine abgeschnittene Achse wird sichtbar beschriftet. Bei Daten-Diagrammen hilft der Skill `dataviz`, falls verfügbar.
+- **Abläufe, Ursache-Wirkung, Begriffsnetze:** selbst bauen, als Vektor im Web-Deck oder als native Formen in pptx (bleibt in Canva bearbeitbar). Die Form folgt dem Inhalt: Reihenfolge als Kette, Wechselwirkung als Kreis, Begriffe als Netz.
+- **Fachgrafiken** (Strukturformeln, Schaltpläne, Karten, Notensatz): fachlich korrekt selbst setzen oder aus geprüfter Quelle, nie ungeprüft aus der Bildersuche.
+- **napkin.ai:** optional über Kays Chrome, wenn er dort eingeloggt ist, für höchstens eine zentrale Grafik. Schrift muss am Beamer lesbar sein, Farben müssen zum Deck passen.
+- **Icons:** ein einheitliches Set oder keins. Keine Emoji als Icons.
 
-Einfache englische 2-3-Wort-Queries + Stimmungs-Keyword (`dusk`, `blue`, `dramatic`) liefern bessere Treffer als deutsche Langformen.
+## 6. Selbstcheck
 
-### Lizenz-Check
-- Unsplash + Pexels: Nutzungsrecht frei (Attribution nicht zwingend, aber höflich im Notes-Feld)
-- Wikimedia: Lizenz prüfen (meist CC-BY-SA — Attribution auf Quellenfolie)
-
-### Hero-Image in PPTX einbauen (Standard-Pattern)
-
-```javascript
-// Volle Slide-Größe als Hintergrund
-slide.addImage({
-  path: "assets/hero.jpg",
-  x: 0, y: 0, w: 10, h: 5.625,
-  sizing: { type: "cover", w: 10, h: 5.625 }
-});
-
-// Dunkler Overlay für Text-Kontrast (80% Deckkraft unten, 30% oben für Gradient-Gefühl)
-slide.addShape(pres.shapes.RECTANGLE, {
-  x: 0, y: 0, w: 10, h: 5.625,
-  fill: { color: "1A2E5A", transparency: 40 },   // tint
-  line: { color: "1A2E5A", transparency: 100 }
-});
-// Optional: zweiter Overlay unten für stärkeres Abdunkeln (falls Text weiß unten steht)
-slide.addShape(pres.shapes.RECTANGLE, {
-  x: 0, y: 2.5, w: 10, h: 3.125,
-  fill: { color: "000000", transparency: 55 },
-  line: { color: "000000", transparency: 100 }
-});
-```
-
-**Regel:** Transparency-Wert bei pptxgenjs ist invertiert (0 = voll sichtbar, 100 = unsichtbar). Für "blass/verdunkelt" → Overlay-Transparency zwischen 30-55.
-
----
-
-## Methode 2 — Napkin-Style Diagramme nativ in PPTX
-
-Claude baut Flow-Diagramme, Mindmaps und Prozess-Darstellungen direkt aus PPTX-Shapes. Ergebnis ist 100% Canva-kompatibel (keine embedded Bilder — alles als editierbare Shapes).
-
-### Pattern A — Flow mit 3-4 Stationen + Pfeilen
-
-```javascript
-/**
- * addFlowDiagram — Horizontaler Prozess-Flow
- * @param {Array<{label, sub}>} stations   — z.B. [{label:"UN-Treffen", sub:"1992"}, ...]
- * @param {Object} opts  — x, y, w, h, colorPrimary, colorAccent
- */
-function addFlowDiagram(slide, stations, opts) {
-  const { x, y, w, h, colorPrimary="1A2E5A", colorAccent="C8102E" } = opts;
-  const n = stations.length;
-  const stationW = (w - (n-1)*0.35) / n;  // 0.35" Lücke für Pfeil
-
-  stations.forEach((st, i) => {
-    const cx = x + i * (stationW + 0.35);
-
-    // Station-Box (rounded rect)
-    slide.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-      x: cx, y: y, w: stationW, h: h,
-      fill: { color: i === n-1 ? colorAccent : "FFFFFF" },
-      line: { color: colorPrimary, width: 1.5 },
-      rectRadius: 0.08,
-      shadow: { type: "outer", color: "000000", blur: 8, offset: 2, opacity: 0.08 }
-    });
-    // Label
-    slide.addText(st.label, {
-      x: cx, y: y + 0.15, w: stationW, h: 0.5,
-      fontFace: "Calibri", fontSize: 14, bold: true,
-      color: i === n-1 ? "FFFFFF" : colorPrimary,
-      align: "center", margin: 0
-    });
-    // Sublabel
-    if (st.sub) slide.addText(st.sub, {
-      x: cx, y: y + 0.65, w: stationW, h: 0.4,
-      fontFace: "Calibri", fontSize: 11,
-      color: i === n-1 ? "FFFFFF" : "666666",
-      align: "center", italic: true, margin: 0
-    });
-
-    // Pfeil zur nächsten Station
-    if (i < n-1) {
-      const ax = cx + stationW;
-      slide.addShape(pres.shapes.RIGHT_TRIANGLE, {  // Fallback: ein Pfeil-Driiek
-        x: ax + 0.08, y: y + h/2 - 0.08, w: 0.2, h: 0.16,
-        fill: { color: colorPrimary }, line: { color: colorPrimary },
-        rotate: 90
-      });
-      // Linie zum Pfeil
-      slide.addShape(pres.shapes.LINE, {
-        x: ax, y: y + h/2, w: 0.12, h: 0,
-        line: { color: colorPrimary, width: 2 }
-      });
-    }
-  });
-}
-```
-
-**Verwendung:**
-```javascript
-addFlowDiagram(slide, [
-  { label: "1992", sub: "UN-Klimakonvention" },
-  { label: "1997", sub: "Kyoto-Protokoll" },
-  { label: "2015", sub: "Pariser Abkommen" },
-  { label: "HEUTE", sub: "Umsetzung offen" }
-], { x: 0.5, y: 2.2, w: 9, h: 1.4, colorPrimary: "1A2E5A", colorAccent: "C8102E" });
-```
-
-### Pattern B — Mindmap (1 Zentrum + 4-6 Äste)
-
-```javascript
-/**
- * addMindmap — Zentrales Keyword + strahlende Äste
- * @param {string} center     — Zentrales Wort
- * @param {Array<{label, angle}>} nodes  — angle in Grad, 0 = rechts
- */
-function addMindmap(slide, center, nodes, opts) {
-  const { cx=5, cy=3, radius=2.0, colorPrimary="1A2E5A", colorAccent="C8102E" } = opts;
-
-  // Zentraler Kreis
-  slide.addShape(pres.shapes.OVAL, {
-    x: cx-0.9, y: cy-0.6, w: 1.8, h: 1.2,
-    fill: { color: colorAccent },
-    line: { color: colorAccent, width: 0 },
-    shadow: { type: "outer", color: "000000", blur: 12, offset: 3, opacity: 0.15 }
-  });
-  slide.addText(center, {
-    x: cx-0.9, y: cy-0.6, w: 1.8, h: 1.2,
-    fontFace: "Georgia", fontSize: 16, bold: true,
-    color: "FFFFFF", align: "center", valign: "middle", margin: 0
-  });
-
-  // Äste
-  nodes.forEach(n => {
-    const rad = (n.angle * Math.PI) / 180;
-    const nx = cx + Math.cos(rad) * radius - 0.75;
-    const ny = cy + Math.sin(rad) * radius - 0.3;
-
-    // Verbindungslinie
-    slide.addShape(pres.shapes.LINE, {
-      x: cx + Math.cos(rad) * 0.95,
-      y: cy + Math.sin(rad) * 0.65,
-      w: Math.cos(rad) * (radius - 0.95),
-      h: Math.sin(rad) * (radius - 0.65),
-      line: { color: colorPrimary, width: 1.5, dashType: "dash" }
-    });
-
-    // Knoten-Box
-    slide.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-      x: nx, y: ny, w: 1.5, h: 0.6,
-      fill: { color: "FFFFFF" },
-      line: { color: colorPrimary, width: 1.25 },
-      rectRadius: 0.08
-    });
-    slide.addText(n.label, {
-      x: nx, y: ny, w: 1.5, h: 0.6,
-      fontFace: "Calibri", fontSize: 12, bold: true,
-      color: colorPrimary, align: "center", valign: "middle", margin: 0
-    });
-  });
-}
-```
-
-**Verwendung:**
-```javascript
-addMindmap(slide, "Klima-\npolitik", [
-  { label: "UN", angle: 0 },
-  { label: "EU",  angle: 60 },
-  { label: "NGOs", angle: 120 },
-  { label: "Staaten", angle: 180 },
-  { label: "Industrie", angle: 240 },
-  { label: "Gesellschaft", angle: 300 }
-], { cx: 5, cy: 3, radius: 2.0 });
-```
-
-### Pattern C — Ursache → Wirkung (2-Spalten mit Verbindungen)
-
-```javascript
-// Links: Ursachen
-["CO2", "Methan", "Abholzung"].forEach((cause, i) => {
-  slide.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-    x: 0.8, y: 1.5 + i*1.1, w: 2.5, h: 0.7,
-    fill: { color: "FFFFFF" }, line: { color: "C8102E", width: 1.5 }, rectRadius: 0.08
-  });
-  slide.addText(cause, { x: 0.8, y: 1.5 + i*1.1, w: 2.5, h: 0.7,
-    fontFace: "Calibri", fontSize: 14, bold: true,
-    color: "C8102E", align: "center", valign: "middle", margin: 0 });
-
-  // Pfeil zur rechten Seite
-  slide.addShape(pres.shapes.LINE, {
-    x: 3.3, y: 1.85 + i*1.1, w: 3.4, h: 0,
-    line: { color: "888888", width: 1.25, endArrowType: "triangle" }
-  });
-});
-// Rechts: Wirkungen
-["Hitzewellen", "Meeresspiegel", "Ernteausfälle"].forEach((eff, i) => {
-  slide.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-    x: 6.7, y: 1.5 + i*1.1, w: 2.5, h: 0.7,
-    fill: { color: "1A2E5A" }, line: { color: "1A2E5A" }, rectRadius: 0.08
-  });
-  slide.addText(eff, { x: 6.7, y: 1.5 + i*1.1, w: 2.5, h: 0.7,
-    fontFace: "Calibri", fontSize: 14, bold: true,
-    color: "FFFFFF", align: "center", valign: "middle", margin: 0 });
-});
-```
-
----
-
-## Methode 3 — napkin.ai live via Chrome Extension
-
-### Wann
-Für einmalig besonders polishes Diagramm (z.B. auf der wichtigsten Ergebnis-Folie). Nicht für jede Folie — kostet Zeit und hängt vom Napkin-Login ab.
-
-### Voraussetzung
-User muss in Chrome bei `napkin.ai` eingeloggt sein.
-
-### Ablauf
-
-```
-1. request_access für Chrome
-2. mcp__Claude_in_Chrome__navigate → https://app.napkin.ai/
-3. mcp__Claude_in_Chrome__get_page_text → prüfen ob eingeloggt
-   Falls nicht: dem User sagen, sich einzuloggen, dann warten
-4. Neues Dokument → Text-Eingabe
-5. Diagramm-Beschreibung eintippen (präzise, kurz, Fachsprache):
-   "3-Schritt-Flow: Nationale Klimaziele → EU-Koordinierung → UN-Vertrag.
-    Mit Pfeilen. Farbe: Navy und Rot."
-6. Napkin generiert Grafiken → gewünschte auswählen
-7. Export als PNG (transparent background)
-8. Download via curl → assets/napkin_<name>.png
-9. In PPTX einbauen mit slide.addImage
-```
-
-### Qualitäts-Checks für Napkin-Output
-- Schriftgröße > 11pt (sonst bei Projektion unlesbar)
-- Keine abgeschnittenen Beschriftungen
-- Farben matchen die Palette der Präsentation (sonst: Napkin neu generieren mit Farb-Hinweis)
-
----
-
-## Canva-Kompatibilität (Pflicht-Check)
-
-Die Präsentation wird oft nach Canva hochgeladen und dort weiterbearbeitet. Dafür gilt:
-
-### ✅ Canva-freundlich
-- Native PPTX-Shapes (Rectangles, Ovals, Lines, Triangles) → bleiben editierbar
-- Text in echten Textboxen (nicht als Pfad/SVG)
-- Bilder als eingebettete JPG/PNG (nicht verlinkt)
-- Einheitliche Fonts (Calibri, Georgia, Arial — nicht exotische)
-
-### ⚠️ Probleme in Canva
-- Komplexe SVG-Grafiken werden oft zu einem flachen Bild → nicht mehr editierbar
-- Gruppierte Shape-Gruppen: Canva löst sie meist auf, Layout kann brechen
-- Animationen gehen in Canva verloren (Canva hat eigene)
-- Schatten + Transparency werden manchmal gerastert
-
-### Empfehlung für Canva-Workflow
-1. PPTX mit `cowork-visuals` + `sora-pptx-design` bauen
-2. In PowerPoint / Keynote lokal öffnen → prüfen ob alles passt
-3. In Canva uploaden
-4. In Canva: Fonts neu zuweisen (Canva hat andere Default-Fonts)
-5. Animationen in Canva neu hinzufügen (Canva hat einfachere aber hübschere Ein-/Aus-Animationen)
-
-### Faustregel für Shapes
-> Je weniger verschachtelte Gruppen, desto besser für Canva.
-> Lieber 20 Einzel-Shapes als 3 gruppierte Komplex-Formen.
-
----
-
-## Such-Query Templates für häufige Schulthemen
-
-```javascript
-const STOCK_QUERIES = {
-  "Klima":             ["wind turbine dusk", "melting glacier", "climate protest"],
-  "Haushalt":          ["euro coins stack", "german parliament", "budget spreadsheet"],
-  "Verteidigung":      ["soldiers silhouette", "nato flag wind", "military aerial"],
-  "Außenpolitik":      ["un general assembly", "diplomat handshake", "world flags"],
-  "Migration":         ["border fence", "harbor boat", "refugee family silhouette"],
-  "Demokratie":        ["ballot box", "voting hand", "parliament hall empty"],
-  "Wirtschaft":        ["stock chart screen", "frankfurt skyline", "shipping containers"],
-  "Digitalisierung":   ["server room blue", "hands keyboard", "fiber optic cables"],
-  "Bildung":           ["classroom empty", "chalkboard math", "library books"],
-  "Gesundheit":        ["hospital corridor", "medicine pills", "doctor stethoscope"]
-};
-```
-
----
-
-## Quick-Start Checkliste für neue Präsentation
-
-- [ ] Titelfolie → **Methode 1** (Hero-Foto) mit Overlay
-- [ ] Mind. 1 Flow- oder Mindmap-Folie → **Methode 2** (native Shapes)
-- [ ] Max. 1 Napkin-Diagramm auf wichtigster Folie → **Methode 3** (falls Budget)
-- [ ] Alle Bilder in `assets/` Ordner ablegen und mitliefern
-- [ ] Canva-Check (Fonts, Gruppen, Shapes) vor finaler Abgabe
+- Zeigt jedes Foto den Gegenstand des Themas?
+- Ist jede Lizenz geprüft und jeder Urheber genannt, auf der Folie und auf der Quellenfolie?
+- Sind Symbolbilder und alte Fotos gekennzeichnet?
+- Sind alle Diagramme maßstabsgetreu und mit Quelle versehen?
