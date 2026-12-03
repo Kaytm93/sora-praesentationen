@@ -9,12 +9,12 @@ Ein Bild auf einer SORA-Folie zeigt den Gegenstand des Themas: den Ort, das Obje
 
 ## 1. Quellen
 
-| Quelle | Wofür | Lizenz und Nennung |
+| Quelle | Wofür | Lizenz und Nachweis |
 |---|---|---|
-| **Unsplash** | Orte, Objekte, Stimmungen, Opener-Fotos | Unsplash-Lizenz, frei nutzbar. Nennung von Fotograf und Unsplash ist bei SORA Pflicht (Quellenfolie). „Unsplash+“ (kostenpflichtig) und gesponserte Treffer ausschließen |
-| **Pexels** | wie Unsplash | Pexels-Lizenz, frei; Nennung wie bei Unsplash |
-| **Wikimedia Commons** | konkrete Orte, Ereignisse, historische Fotos, Kunstwerke | Lizenz pro Datei prüfen: gemeinfrei, CC BY oder CC BY-SA. Urheber und Lizenz nennen |
-| **Kays eigene Fotos** | Schule, Region, Experimente | Kay nennen |
+| **Unsplash** | Orte, Objekte, Stimmungen, Opener-Fotos | Unsplash-Lizenz, frei nutzbar, keine Nennung nötig. Bei SORA steht der Link zur Fotoseite auf der Quellenfolie. „Unsplash+“ (kostenpflichtig) und gesponserte Treffer ausschließen |
+| **Pexels** | wie Unsplash | Pexels-Lizenz, frei; Nachweis wie bei Unsplash |
+| **Wikimedia Commons** | konkrete Orte, Ereignisse, historische Fotos, Kunstwerke | Lizenz pro Datei prüfen: gemeinfrei, CC BY oder CC BY-SA. Bei CC BY und CC BY-SA stehen Urheber und Lizenz in einer Zeile auf der Quellenfolie |
+| **Kays eigene Fotos** | Schule, Region, Experimente | kein Nachweis nötig |
 
 **Nicht verwenden:** Treffer aus der Google-Bildersuche ohne geprüfte Lizenz, Pinterest, Agenturfotos (dpa, Reuters, AP, Getty), Porträts von Politikern aus dem Netz, KI-generierte Fotos.
 
@@ -29,13 +29,14 @@ Ein Bild auf einer SORA-Folie zeigt den Gegenstand des Themas: den Ort, das Obje
 - **Platz für die Schlagzeile:** Ein Opener-Foto braucht eine ruhige Fläche und einen Ausschnitt, der im 16:9-Format trägt.
 - **Scharf genug für den Beamer:** Vollbilder mindestens 1920 px breit.
 - **Eine Bildsprache pro Deck:** ähnliche Farbtemperatur, Tageszeit und Distanz.
-- **Ehrlich datiert:** Stimmen Ort und Zeit mit der Aussage überein? Alte Bilder tragen ihr Jahr, Symbolbilder heißen so.
+- **Ehrlich eingeordnet:** Stimmen Ort und Zeit mit der Aussage überein? Könnte man ein Symbolbild für ein Foto des echten Ereignisses halten oder ist ein Foto alt, steht das in den Notizen, und Kay sagt es dazu.
 - **Menschen:** keine erkennbaren Privatpersonen im Vordergrund ohne Grund; bei Gewalt, Krieg und Leid zurückhaltend und mit Einordnung.
 
 ## 3. Kennzeichnung
 
-- **Auf der Folie:** eine kurze Bildzeile mit Was, Urheber und Quelle bzw. Lizenz, bei Bedarf mit dem Vermerk „Symbolbild“.
-- **Auf der Quellenfolie:** alle Bilder mit Urheber und Plattform bzw. Lizenz.
+- **Auf der Folie:** keine Bildzeile. Ein Balken mit „Symbolbild … · Foto: …“ stört das Foto und wird nicht bewertet (Rückmeldung Dezember 2026).
+- **Auf der Quellenfolie:** jedes Foto als direkter Link zur Fotoseite, ohne Lizenzname und ohne Plattform. Nur wenn die Lizenz eine Nennung verlangt (CC BY, CC BY-SA), kommen Urheber und Lizenz in dieselbe Zeile.
+- **In den Notizen:** „Symbolbild“ oder das Jahr eines alten Fotos, wo es für das Verständnis zählt.
 
 ## 4. Einbinden je Format
 
@@ -46,6 +47,7 @@ Ein Bild auf einer SORA-Folie zeigt den Gegenstand des Themas: den Ort, das Obje
 ## 5. Diagramme und Grafiken
 
 - **Daten:** aus echten Werten maßstabsgetreu selbst bauen, mit beschrifteten Achsen, Einheit, Stand und Quelle. Eine abgeschnittene Achse wird sichtbar beschriftet. Bei Daten-Diagrammen hilft der Skill `dataviz`, falls verfügbar.
+- **Aussage zum Diagramm:** eine Tendenz mit klarem Bezug („2030 fast doppelt so viel wie 2027“), kein loser Faktor („2,6-mal so viel“). Geplante Werte unterscheiden sich sichtbar von beschlossenen (zum Beispiel gestreift).
 - **Abläufe, Ursache-Wirkung, Begriffsnetze:** selbst bauen, als Vektor im Web-Deck oder als native Formen in pptx (bleibt in Canva bearbeitbar). Die Form folgt dem Inhalt: Reihenfolge als Kette, Wechselwirkung als Kreis, Begriffe als Netz.
 - **Fachgrafiken** (Strukturformeln, Schaltpläne, Karten, Notensatz): fachlich korrekt selbst setzen oder aus geprüfter Quelle, nie ungeprüft aus der Bildersuche.
 - **napkin.ai:** optional über Kays Chrome, wenn er dort eingeloggt ist, für höchstens eine zentrale Grafik. Schrift muss am Beamer lesbar sein, Farben müssen zum Deck passen.
@@ -54,6 +56,7 @@ Ein Bild auf einer SORA-Folie zeigt den Gegenstand des Themas: den Ort, das Obje
 ## 6. Selbstcheck
 
 - Zeigt jedes Foto den Gegenstand des Themas?
-- Ist jede Lizenz geprüft und jeder Urheber genannt, auf der Folie und auf der Quellenfolie?
-- Sind Symbolbilder und alte Fotos gekennzeichnet?
-- Sind alle Diagramme maßstabsgetreu und mit Quelle versehen?
+- Ist jede Lizenz geprüft, und steht jedes Foto als Link auf der Quellenfolie?
+- Ist eine Pflicht-Nennung (CC BY, CC BY-SA) auf der Quellenfolie erfüllt?
+- Steht auf keinem Foto eine Bildzeile, und stehen Symbolbilder und alte Fotos in den Notizen?
+- Sind alle Diagramme maßstabsgetreu, mit Quelle und einer Aussage mit klarem Bezug?

@@ -1,0 +1,46 @@
+{
+  "v": 5,
+  "attachments": {},
+  "cover": "einstieg",
+  "createdOnFiles": {
+    "at": "2026-11-29T18:26:43Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {},
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "einstieg",
+    "aufloesung",
+    "zeitstrahl",
+    "wohnen",
+    "schaetzfrage",
+    "haushalt",
+    "ausgaben",
+    "fueruns",
+    "positionen",
+    "diskussion",
+    "quellen"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Außenpolitik: Spaniens Neuwahl und die Wohnungskrise",
+      "start": "einstieg"
+    },
+    "s2": {
+      "description": "Innenpolitik: der Bundeshaushalt 2027 und was er für uns heißt",
+      "start": "schaetzfrage"
+    },
+    "s3": {
+      "description": "Diskussion und Quellen",
+      "start": "diskussion"
+    }
+  },
+  "title": "Wochenbericht PuG – 2. Dezember 2026"
+}

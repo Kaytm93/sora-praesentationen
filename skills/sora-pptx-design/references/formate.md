@@ -34,6 +34,10 @@ Drei Wege, jeder mit eigenen Stärken. Ohne Angabe von Kay baust du das Web-Deck
 
 Halte dich an die Anleitung, die der Slides-Typ beim Anlegen mitliefert. Die MUSS-Regeln dieses Skills gelten trotzdem.
 
+**Bewährt beim PuG-Wochenbericht (Dezember 2026):** Kay hat aus Claude Slides präsentiert und Titel selbst im Editor geändert. Das Deck liegt als Beispiel unter `../examples/wochenbericht-pug-2026-12-02/`.
+
+**Kays Änderungen übernehmen:** Kay bearbeitet Folien selbst. Hol vor jedem Hochladen den aktuellen Stand der Folien, vergleiche ihn mit deiner Kopie und übernimm seine Änderungen in deine Quelle. Lade nur die Folien hoch, die du wirklich geändert hast, sonst überschreibst du seine Arbeit.
+
 ## 3. pptx (Fallback)
 
 **Wann:** Eine Datei muss abgegeben oder in Canva weiterbearbeitet werden.
