@@ -1,0 +1,55 @@
+section { background:#F5F4F0; color:#1C1C1C; font-family:Arial, Helvetica, sans-serif; font-size:32px; line-height:1.2; padding:0; counter-increment:page; }
+section.dunkel { background:#1A2E5A; }
+p, h2, h3 { margin:0; }
+.kicker { position:absolute; left:86px; top:56px; width:900px; font-size:26px; font-weight:700; color:#1A2E5A; }
+.byline { position:absolute; left:897px; top:58px; width:936px; font-size:24px; color:#55575C; text-align:right; }
+.t { position:absolute; left:86px; top:108px; width:1747px; font-family:Georgia, 'Times New Roman', serif; font-size:68px; font-weight:700; line-height:1.15; color:#1A2E5A; }
+.t.halb { left:806px; width:1027px; font-size:60px; }
+.t.frage { top:151px; width:1051px; font-size:64px; }
+.src { position:absolute; left:86px; top:996px; width:1650px; font-size:24px; line-height:1.2; color:#55575C; }
+.num { position:absolute; left:1761px; top:996px; width:72px; height:29px; font-size:24px; line-height:1.2; color:#55575C; text-align:right; }
+.num::after { content:counter(page); }
+.src.hell, .num.hell { color:#E6E6E6; }
+.bon { position:absolute; background:#FFFFFF; box-shadow:0 4px 16px rgba(0,0,0,0.16); }
+.mono { font-family:'Courier New', Courier, monospace; color:#2B2B2B; }
+.dash { position:absolute; height:0; border-top:2px dashed #9A968C; }
+
+/* Bewegung beim Aufrufen einer Folie (Kays Klick zum Weiterschalten). Die normale Regel ist der Endzustand. */
+@keyframes einblenden { from { opacity:0; } to { opacity:1; } }
+@keyframes aufsteigen { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes absenken { from { opacity:0; transform:translateY(-48px); } to { opacity:1; transform:translateY(0); } }
+.an-ein { animation:einblenden 400ms ease-out both; }
+.an-auf { animation:aufsteigen 500ms ease-out both; }
+.an-ab { animation:absenken 600ms ease-out both; }
+
+/* Klick-Schritte: .fragment = vor dem Klick, .visible = danach */
+.fragment { opacity:0; transition:opacity 300ms ease; }
+.fragment.visible { opacity:1; }
+.fragment.rise { transform:translateY(24px); transition:opacity 400ms ease-out, transform 400ms ease-out; }
+.fragment.rise.visible { transform:translateY(0); }
+.fragment.slide { transform:translateX(-32px); transition:opacity 400ms ease-out 300ms, transform 400ms ease-out 300ms; }
+.fragment.slide.visible { transform:translateX(0); }
+.fragment.later { transition:opacity 400ms ease-out 350ms; }
+.fragment.mark { opacity:1; background-color:rgba(251,231,189,0); transition:background-color 300ms ease; }
+.fragment.mark.visible { background-color:#FBE7BD; }
+.fragment.gx350 { opacity:1; transform: translateX(-175.0px) scaleX(0); transition: transform 500ms ease-out; }
+.fragment.gx350.visible { transform: translateX(0) scaleX(1); }
+.fragment.gx349 { opacity:1; transform: translateX(-174.5px) scaleX(0); transition: transform 500ms ease-out; }
+.fragment.gx349.visible { transform: translateX(0) scaleX(1); }
+@keyframes wx-839 { from { transform: translateX(-419.5px) scaleX(0); } to { transform: translateX(0) scaleX(1); } }
+@keyframes wx-276 { from { transform: translateX(-138.0px) scaleX(0); } to { transform: translateX(0) scaleX(1); } }
+.fragment.gy83 { opacity:1; transform: translateY(41.5px) scaleY(0); transition: transform 400ms ease-out; }
+.fragment.gy83.visible { transform: translateY(0) scaleY(1); }
+.fragment.gy114 { opacity:1; transform: translateY(57.0px) scaleY(0); transition: transform 400ms ease-out; }
+.fragment.gy114.visible { transform: translateY(0) scaleY(1); }
+.fragment.gy152 { opacity:1; transform: translateY(76.0px) scaleY(0); transition: transform 400ms ease-out; }
+.fragment.gy152.visible { transform: translateY(0) scaleY(1); }
+.fragment.gy187 { opacity:1; transform: translateY(93.5px) scaleY(0); transition: transform 400ms ease-out; }
+.fragment.gy187.visible { transform: translateY(0) scaleY(1); }
+.fragment.gy222 { opacity:1; transform: translateY(111.0px) scaleY(0); transition: transform 400ms ease-out; }
+.fragment.gy222.visible { transform: translateY(0) scaleY(1); }
+@keyframes wx-1361 { from { transform: translateX(-680.5px) scaleX(0); } to { transform: translateX(0) scaleX(1); } }
+.fragment.gx386 { opacity:1; transform: translateX(-193.0px) scaleX(0); transition: transform 500ms ease-out; }
+.fragment.gx386.visible { transform: translateX(0) scaleX(1); }
+@keyframes wx-958 { from { transform: translateX(-479.0px) scaleX(0); } to { transform: translateX(0) scaleX(1); } }
+@keyframes wxr-789 { from { transform: translateX(394.5px) scaleX(0); } to { transform: translateX(0) scaleX(1); } }

@@ -16,7 +16,7 @@ Startpunkte, keine Vorgaben. Lies nur den Abschnitt, den du brauchst. Jeder Absc
 - **Richtung:** zeitungshaft und hell, Papiergrund, klare Serifen-Schlagzeilen mit nüchterner Grotesk. Kay hat diesen Look für PuG ausdrücklich gewählt.
 - **Startpalette (SORA Politik):** Navy #1A2E5A, Rot #C8102E, Papier #F5F4F0, Karte #E8E6DF, Grün #2E7D32, Amber #F9A825.
 - **Schrift:** Newsreader + Public Sans (Demo KW 44).
-- **Motive:** Halbkreis der Sitzverteilung, Stimmzettel, Zeitstrahl eines Verfahrens, Spektrum der Positionen.
+- **Motive:** Halbkreis der Sitzverteilung, Stimmzettel, Zeitstrahl eines Verfahrens, Spektrum der Positionen, Kassenbon für die Frage, wer etwas bezahlt (Wochenbericht Dezember 2026).
 - **Vorsicht:** Parteifarben nur zur Kennzeichnung von Parteien. Keine Politiker-Porträts aus dem Netz, keine Parteilogos als Schmuck. Ausgewogenheit nach MUSS 4.
 
 ## Wirtschaft und Recht
