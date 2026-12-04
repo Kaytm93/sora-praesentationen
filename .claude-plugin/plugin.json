@@ -1,6 +1,6 @@
 {
   "name": "sora-praesentationen",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Regel- und Informationsschicht für Kays Schulpräsentationen am AEG (Q12): was eine gute Präsentation ausmacht und warum, Stil nach Fach, Anti-Slop für Text und Design, Animationen nur auf Wunsch, Bildrechte und Formate (Web-Deck, Claude Slides, pptx).",
   "author": {
     "name": "Kay"

@@ -35,7 +35,7 @@ Ist `website-design-ultra` nicht verfügbar, sag Kay das in einem Satz und arbei
 
 Diese Regeln gelten immer. Die Freiheitsklausel in Abschnitt 7 hebt sie nicht auf.
 
-1. **Nichts erfinden.** Jede Zahl, jedes Zitat und jede Aussage über reale Personen braucht eine Quelle. Fehlt ein Fakt, steht auf der Folie ein sichtbarer Platzhalter wie `[Zahl fehlt: BIP Q3]`, und du nennst ihn in der Antwort an Kay. Recherchiere Aktuelles (Zinsen, Kurse, Wahlen, Ämter, Termine) vor dem Schreiben, auch wenn du es zu kennen glaubst. Widersprechen sich Quellen, nimm die Primärquelle oder nenne beide.
+1. **Nichts erfinden.** Jede Zahl, jedes Zitat und jede Aussage über reale Personen braucht eine Quelle. Fehlt ein Fakt, steht auf der Folie ein sichtbarer Platzhalter wie `[Zahl fehlt: BIP Q3]`, und du nennst ihn in der Antwort an Kay. Recherchiere Aktuelles (Zinsen, Kurse, Wahlen, Ämter, Termine) vor dem Schreiben, auch wenn du es zu kennen glaubst. Widersprechen sich Quellen, nimm die, die näher an den Daten ist (Behörde, Statistikamt, öffentlich-rechtlicher Sender), oder nenne beide.
    *Grund:* Die Lehrkraft fragt nach. Eine erfundene Zahl kostet Kay mehr als eine offene Lücke.
 2. **Quellen kurz und nachprüfbar.** Jede Inhaltsfolie hat unten eine einzige Quellenzeile: Medium oder Institution und Datum, bei Daten der Stand. Eigene Rechnungen kennzeichnest du knapp („eigene Rechnung“). Alles Genauere (Vermittler, Auszählstand, Meldungsnummern) gehört in die Notizen. Am Ende kommt eine Quellenfolie mit den wichtigsten Quellen, nach Thema gruppiert, jede mit dem direkten Link zum Artikel und nicht zur Startseite. Es sind nur so viele, wie lesbar auf die Folie passen, meist um die 15. Fotos stehen dort nur als Link, ohne Lizenzname und ohne Plattform. Weitere Quellen kommen in die Notizen der Quellenfolie.
    *Grund:* Nachprüfbarkeit ist Teil der Bewertung. Lange Fußzeilen und Lizenzangaben machen die Folien unruhig, und niemand liest sie (Rückmeldung Dezember 2026).
@@ -47,7 +47,7 @@ Diese Regeln gelten immer. Die Freiheitsklausel in Abschnitt 7 hebt sie nicht au
    *Grund:* Transliterationen und Zeichensalat wirken nachlässig.
 6. **Kay steuert jede Bewegung.** Nichts läuft von selbst: kein automatisches Weiterschalten und keine Animation, die ohne Klick Inhalte nachschiebt. Zurückschalten stellt den vorherigen Zustand korrekt wieder her. Ohne „mit Animationen“ deckt ein Klick Inhalte nur auf (Einblenden, ruhiger Folienwechsel), ohne Bewegungsdramaturgie.
    *Grund:* Kay redet über die Folie und darf nie von ihr überholt werden.
-7. **Notizen als Stichpunkte zu jeder Folie.** Keine ausformulierten Sätze. Pro Klick stehen da: was Kay sagen will, die Quelle zum Mitsprechen („laut Bundestag“), Fachbegriffe in einem halben Satz erklärt und bei zitierten Personen, wer sie sind und wo sie es gesagt haben. An jeder Stelle, an der er weiterschaltet, steht „Klick:“. Wo er die Klasse einbezieht, steht INTERAKTION, im Wochenbericht an zwei bis drei Stellen. Was er nur bei Zeit oder auf Nachfrage braucht, ist als „Falls Zeit“ oder „Falls jemand fragt“ markiert.
+7. **Notizen als Stichpunkte zu jeder Folie.** Keine ausformulierten Sätze. Pro Klick stehen da: was Kay sagen will, die Quelle zum Mitsprechen („laut Bundestag“), Fachbegriffe in einem halben Satz erklärt und bei zitierten Personen, wer sie sind und wo sie es gesagt haben. An jeder Stelle, an der er weiterschaltet, steht „Klick:“. Wo er die Klasse einbezieht, steht INTERAKTION, im Wochenbericht an zwei bis drei Stellen. Diese Fragen stellt er mündlich (MUSS 12). Was er nur bei Zeit oder auf Nachfrage braucht, ist als „Falls Zeit“ oder „Falls jemand fragt“ markiert.
    *Grund:* Kay trägt frei vor. Ausformulierter Text verleitet zum Ablesen und sprengt die Zeit. Die Klick-Marken halten Reden und Folie synchron.
 8. **Lesbar im Klassenzimmer.** Text muss aus der letzten Reihe am Beamer lesbar sein, Kontraste müssen auch auf einem blassen Beamer reichen (Richtwert WCAG AA). Information steckt nie nur in einer Farbe.
    *Grund:* Beamer schlucken Kontrast und Farbe.
@@ -55,6 +55,10 @@ Diese Regeln gelten immer. Die Freiheitsklausel in Abschnitt 7 hebt sie nicht au
    *Grund:* Kay steht nicht am Laptop.
 10. **Die Zeit hält.** Zähl vor der Übergabe die Sprechzeit: rund 130 gesprochene Wörter pro Minute, dazu die Zeit für Fragen an die Klasse. Ob eine Diskussion mitzählt, klärst du mit Kay (beim PuG-Wochenbericht nicht). Passt es nicht, streichst du Inhalte oder markierst sie als „Falls Zeit“.
     *Grund:* Kay hat eine feste Zeit. Im Dezember 2026 war das Deck zu voll und musste kurz vor dem Vortrag gekürzt werden. Ausformuliert lag das Skript bei 11 statt 10 Minuten.
+11. **Nur deutschsprachige Quellen.** Recherchiere und zitiere nur deutschsprachige Medien, Behörden und Institute, auch bei Auslandsthemen: Über eine Wahl in Spanien berichten Tagesschau, ZDF oder Deutschlandfunk. Steht ein Fakt nur in einer fremdsprachigen Quelle, lässt du ihn weg oder fragst Kay.
+    *Grund:* Vorgabe von Kay (Dezember 2026). Klasse und Lehrkraft können deutsche Quellen ohne Übersetzung nachlesen.
+12. **Fragen an die Klasse erst mündlich.** Schätzfragen, Fragen an die Klasse, Handzeichen und andere Einbindungen des Publikums stehen standardmäßig nur in den Notizen und im Skript, markiert als INTERAKTION. Auf die Folie kommen sie erst, wenn Kay sie ausdrücklich freigibt. Dafür nennst du sie ihm im Konzept (Abschnitt 8, Schritt 3). Ausnahme: Die Diskussionsfrage am Schluss steht auf ihrer Folie.
+    *Grund:* Kay entscheidet selbst, was die Klasse davon schriftlich sieht (Rückmeldung Dezember 2026).
 
 ## 3. SOLL
 
@@ -114,8 +118,8 @@ Wenn du einen besseren Weg siehst, nimm ihn und begründe kurz. Das gilt für Ab
 ## 8. Empfohlener Ablauf
 
 1. Thema, Fach, Anlass (Wochenbericht, Referat, Seminar) und Vortragsdatum klären, dazu die Zeitvorgabe und ob eine Diskussion mitzählt. Fehlt das Fach, frag kurz nach.
-2. Recherchieren und eine Behauptungs-Liste führen (Aussage, Quelle, Stand).
-3. Kay das Konzept in wenigen Zeilen schicken: Look, Motiv, Folienfolge, offene Punkte. Danach weiterbauen, ohne auf Freigabe zu warten.
+2. Auf Deutsch recherchieren (MUSS 11) und eine Behauptungs-Liste führen (Aussage, Quelle, Stand).
+3. Kay das Konzept in wenigen Zeilen schicken: Look, Motiv, Folienfolge, geplante Fragen an die Klasse, offene Punkte. Danach weiterbauen, ohne auf Freigabe zu warten. Die Fragen an die Klasse bleiben dabei in Notizen und Skript, bis Kay eine für die Folie freigibt (MUSS 12).
 4. Bilder beschaffen, dann bauen.
 5. Sprechzeit nachzählen (MUSS 10), einmal rendern und ansehen, den Copy-Linter laufen lassen und den Selbstcheck durchgehen.
 6. Übergeben: eine kurze Zusammenfassung, Bedienhinweise, alle Platzhalter und Termine, nach denen sich Zahlen ändern können.
@@ -126,6 +130,7 @@ Wenn du einen besseren Weg siehst, nimm ihn und begründe kurz. Das gilt für Ab
 ## 9. Selbstcheck
 
 - Könnte Kay jede Zahl auf Nachfrage der Lehrkraft belegen? Hat jede Inhaltsfolie eine einzeilige Quelle?
+- Stammen alle Quellen aus deutschsprachigen Medien, Behörden oder Instituten?
 - Ist jeder Titel kurz, ein Thema oder eine echte Frage, ohne Aussagesatz und Zählformel?
 - Steht jede Zahl nur an einer Stelle, und nennt jede Diagramm-Aussage einen klaren Bezug?
 - Passt die gezählte Sprechzeit in die Vorgabe?
@@ -138,6 +143,7 @@ Wenn du einen besseren Weg siehst, nimm ihn und begründe kurz. Das gilt für Ab
 - Stimmen Umlaute, Anführungszeichen und Dezimalkommas im gerenderten Deck?
 - Steht „Kay · Q12“ auf der Titelfolie?
 - Hat jede Folie Stichpunkt-Notizen mit Klick-Marken, und ist INTERAKTION dort markiert, wo Kay die Klasse einbezieht?
+- Stehen Fragen an die Klasse nur in Notizen und Skript, außer Kay hat eine für die Folie freigegeben?
 - Hat die Quellenfolie direkte Links, nach Thema gruppiert, und Fotos nur als Link? Steht auf keinem Foto eine Bildzeile?
 - Hat der Copy-Linter von website-design-ultra PASS gemeldet, und hast du die Muster ohne Regel-ID (Fazit-Floskel, Synonym-Wechsel) selbst gelesen?
 - Stehen alle Platzhalter in deiner Antwort an Kay?
