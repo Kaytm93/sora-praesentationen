@@ -15,7 +15,7 @@ Regel wie bei anti-slop: Ein einzelner Treffer ist ein Hinweis, mehrere Treffer 
 | Fazit-Floskel | „Zusammenfassend lässt sich sagen“, „Es bleibt spannend“, „Die Zukunft wird es zeigen“ | Ende ohne Inhalt | letzter konkreter Punkt: Termin, offene Frage, markierte Einschätzung | ja |
 | Schlussfolie ohne Inhalt | „Fragen?“, „Danke für eure Aufmerksamkeit!“ | verschenkt den letzten Eindruck | Dank sprechen, letzte Inhaltsfolie stehen lassen, dann Quellen | ja |
 | Lexikon-Einstieg | „Die EZB ist die Zentralbank der Eurozone …“ | erklärt, bevor klar ist, warum es zählt | zuerst, was diese Woche passiert ist; Erklärung in den Notizen | nein |
-| Rhetorische Einstiegsfrage | „Wusstet ihr schon …?“, „Stellt euch vor …“ | niemand soll antworten, das Publikum liefert nur die Pointe | eine echte Frage, auf die die Klasse antwortet (Schätzfrage), oder gleich die Zahl | ja |
+| Rhetorische Einstiegsfrage | „Wusstet ihr schon …?“, „Stellt euch vor …“ | niemand soll antworten, das Publikum liefert nur die Pointe | eine echte Frage, auf die die Klasse antwortet, mündlich gestellt (MUSS 12), oder gleich die Zahl | ja |
 | Zahl ohne Bezug | „+38 %“ | ohne Basis, Zeitraum und Quelle nicht prüfbar | Wert, Einheit, Vergleichsgröße, Stand | ja |
 | Loser Faktor | „2,6-mal so viel“ | ohne Bezugsjahr nicht greifbar, sagt nichts über die Richtung | Tendenz mit Bezug: „2030 fast doppelt so viel wie 2027“ | ja |
 | Dieselbe Zahl mehrfach | die neuen Kredite auf drei Folien | kostet Zeit, das Deck wirkt aufgebläht | jede Zahl an einer Stelle, später höchstens darauf verweisen | ja |
