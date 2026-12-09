@@ -37,7 +37,7 @@ Diese Regeln gelten immer. Die Freiheitsklausel in Abschnitt 7 hebt sie nicht au
 
 1. **Nichts erfinden.** Jede Zahl, jedes Zitat und jede Aussage über reale Personen braucht eine Quelle. Fehlt ein Fakt, steht auf der Folie ein sichtbarer Platzhalter wie `[Zahl fehlt: BIP Q3]`, und du nennst ihn in der Antwort an Kay. Recherchiere Aktuelles (Zinsen, Kurse, Wahlen, Ämter, Termine) vor dem Schreiben, auch wenn du es zu kennen glaubst. Widersprechen sich Quellen, nimm die, die näher an den Daten ist (Behörde, Statistikamt, öffentlich-rechtlicher Sender), oder nenne beide.
    *Grund:* Die Lehrkraft fragt nach. Eine erfundene Zahl kostet Kay mehr als eine offene Lücke.
-2. **Quellen kurz und nachprüfbar.** Jede Inhaltsfolie hat unten eine einzige Quellenzeile: Medium oder Institution und Datum, bei Daten der Stand. Eigene Rechnungen kennzeichnest du knapp („eigene Rechnung“). Alles Genauere (Vermittler, Auszählstand, Meldungsnummern) gehört in die Notizen. Am Ende kommt eine Quellenfolie mit den wichtigsten Quellen, nach Thema gruppiert, jede mit dem direkten Link zum Artikel und nicht zur Startseite. Es sind nur so viele, wie lesbar auf die Folie passen, meist um die 15. Fotos stehen dort nur als Link, ohne Lizenzname und ohne Plattform. Weitere Quellen kommen in die Notizen der Quellenfolie.
+2. **Quellen kurz und nachprüfbar.** Jede Inhaltsfolie hat unten eine einzige Quellenzeile: Medium oder Institution und Datum, bei Daten der Stand. Eigene Rechnungen kennzeichnest du knapp („eigene Rechnung“). Alles Genauere (Vermittler, Auszählstand, Meldungsnummern) gehört in die Notizen. Am Ende kommt eine Quellenfolie mit den wichtigsten Quellen, nach Thema gruppiert, jede mit dem direkten Link zum Artikel und nicht zur Startseite. Es sind nur so viele, wie lesbar auf die Folie passen, meist um die 15. Fotos stehen dort nur als Link, ohne Lizenzname und ohne Plattform. Weitere Quellen kommen in die Notizen der Quellenfolie. Dazu kommt der KI-Hinweis (MUSS 13).
    *Grund:* Nachprüfbarkeit ist Teil der Bewertung. Lange Fußzeilen und Lizenzangaben machen die Folien unruhig, und niemand liest sie (Rückmeldung Dezember 2026).
 3. **Bildrechte.** Nur frei lizenzierte Bilder, keine Porträts von Politikern aus dem Netz, keine KI-generierten Fotos. Auf der Folie steht keine Bildzeile, der Link zum Foto steht auf der Quellenfolie. Nimm bevorzugt Bilder, die keine Namensnennung verlangen (Unsplash, Pexels, gemeinfrei). Verlangt eine Lizenz die Nennung (CC BY), stehen Urheber und Lizenz in einer Zeile auf der Quellenfolie. Könnte man ein Symbolbild für ein Foto des echten Ereignisses halten oder ist ein Foto alt, steht das in den Notizen, und Kay sagt es dazu. Details in `cowork-visuals`.
    *Grund:* Urheberrecht und Ehrlichkeit gegenüber dem Publikum. Die Bildzeile auf dem Foto sah unruhig aus, und „Symbolbild“ wird nicht bewertet (Rückmeldung Dezember 2026).
@@ -59,6 +59,8 @@ Diese Regeln gelten immer. Die Freiheitsklausel in Abschnitt 7 hebt sie nicht au
     *Grund:* Vorgabe von Kay (Dezember 2026). Klasse und Lehrkraft können deutsche Quellen ohne Übersetzung nachlesen.
 12. **Fragen an die Klasse erst mündlich.** Schätzfragen, Fragen an die Klasse, Handzeichen und andere Einbindungen des Publikums stehen standardmäßig nur in den Notizen und im Skript, markiert als INTERAKTION. Auf die Folie kommen sie erst, wenn Kay sie ausdrücklich freigibt. Dafür nennst du sie ihm im Konzept (Abschnitt 8, Schritt 3). Ausnahme: Die Diskussionsfrage am Schluss steht auf ihrer Folie.
     *Grund:* Kay entscheidet selbst, was die Klasse davon schriftlich sieht (Rückmeldung Dezember 2026).
+13. **KI-Hinweis auf der Quellenfolie.** Jedes Deck hat auf der Quellenfolie einen kleinen Block mit der Überschrift „KI-Hinweis“ und genau diesem Text: „Erstellt mit Hilfe von Claude für Recherche, Folienaufbau und Notizen. Alle Angaben wurden anhand der verlinkten Quellen geprüft.“ Der Block steht in normaler Textgröße bei den Links, nicht in der Fußzeile, und gehört in jedes Format. Ändere den Wortlaut nur, wenn er sonst nicht stimmt: Hast du einen der drei Teile nicht übernommen, etwa die Recherche, weil Kay alle Quellen mitbringt, lässt du diesen Teil weg. Damit der zweite Satz stimmt, gleichst du vor der Übergabe jede Zahl und jede Aussage mit ihrer verlinkten Quelle ab.
+    *Grund:* Kay muss offenlegen, wofür er KI genutzt hat. Den Wortlaut hat er selbst festgelegt (Dezember 2026).
 
 ## 3. SOLL
 
@@ -108,7 +110,7 @@ Die wichtigsten Punkte, ausführlich in `demo-erfahrungen.md`:
 
 - Gefallen hat: Titelmotiv, das wiederkehrt; eine Live-Demo, die Kay Schritt für Schritt steuert; Datenfolien, die sich Station für Station aufbauen; Themen-Opener mit Vollbild-Foto; ein Fazit, das das Motiv aufgreift; die Quellenfolie.
 - Nicht gepasst: Split-Folien, schwache Fazitfolien, zu wenige Bilder, das dunkle Blau bei PuG, ruckelnde 3D-Flüge.
-- Der PuG-Wochenbericht vom 2. Dezember 2026 lief sehr gut: Wahlergebnis mit Frage an die Klasse als Einstieg, Zeitstrahl, Schätzfrage als Brücke zwischen den Themen, Stichpunkt-Skript mit Zeitplan. Danach geändert: kürzere Titel, einfachere Quellen, keine Bildzeile, Stichpunkt-Notizen, Zeit nachzählen, einfachere Diskussionsfrage. Das Deck liegt als Beispiel in `examples/`.
+- Der PuG-Wochenbericht vom 2. Dezember 2026 lief sehr gut: Wahlergebnis mit Frage an die Klasse als Einstieg, Zeitstrahl, Schätzfrage als Brücke zwischen den Themen, Stichpunkt-Skript mit Zeitplan. Danach geändert: kürzere Titel, einfachere Quellen, keine Bildzeile, Stichpunkt-Notizen, Zeit nachzählen, einfachere Diskussionsfrage, KI-Hinweis auf der Quellenfolie. Das Deck liegt als Beispiel in `examples/`.
 - Bilder: Wikimedia blockiert Anfragen aus der Cloud-Umgebung, Unsplash funktioniert.
 
 ## 7. Freiheitsklausel
@@ -121,7 +123,7 @@ Wenn du einen besseren Weg siehst, nimm ihn und begründe kurz. Das gilt für Ab
 2. Auf Deutsch recherchieren (MUSS 11) und eine Behauptungs-Liste führen (Aussage, Quelle, Stand).
 3. Kay das Konzept in wenigen Zeilen schicken: Look, Motiv, Folienfolge, geplante Fragen an die Klasse, offene Punkte. Danach weiterbauen, ohne auf Freigabe zu warten. Die Fragen an die Klasse bleiben dabei in Notizen und Skript, bis Kay eine für die Folie freigibt (MUSS 12).
 4. Bilder beschaffen, dann bauen.
-5. Sprechzeit nachzählen (MUSS 10), einmal rendern und ansehen, den Copy-Linter laufen lassen und den Selbstcheck durchgehen.
+5. Sprechzeit nachzählen (MUSS 10), jede Angabe mit ihrer verlinkten Quelle abgleichen (MUSS 13), einmal rendern und ansehen, den Copy-Linter laufen lassen und den Selbstcheck durchgehen.
 6. Übergeben: eine kurze Zusammenfassung, Bedienhinweise, alle Platzhalter und Termine, nach denen sich Zahlen ändern können.
 7. Auf Wunsch ein Präsentationsskript als Doc: Zeitplan als Tabelle, pro Folie Stichpunkte mit Klick-Marken, Quellen zum Mitsprechen, „Falls Zeit“ und „Falls jemand fragt“. Wo Kays eigene Formulierung sachlich nicht stimmt, steht „Achtung beim Formulieren“ mit der richtigen Fassung (Beispiel: Das Budapester Memorandum war kein Beistandsvertrag).
 8. Am Abend vor dem Vortrag den Stand prüfen: vorläufige Zahlen, laufende Verhandlungen, Termine. Änderungen in Notizen und Skript nachziehen.
@@ -145,6 +147,7 @@ Wenn du einen besseren Weg siehst, nimm ihn und begründe kurz. Das gilt für Ab
 - Hat jede Folie Stichpunkt-Notizen mit Klick-Marken, und ist INTERAKTION dort markiert, wo Kay die Klasse einbezieht?
 - Stehen Fragen an die Klasse nur in Notizen und Skript, außer Kay hat eine für die Folie freigegeben?
 - Hat die Quellenfolie direkte Links, nach Thema gruppiert, und Fotos nur als Link? Steht auf keinem Foto eine Bildzeile?
+- Steht der KI-Hinweis im Wortlaut von MUSS 13 auf der Quellenfolie, und hast du jede Angabe mit ihrer Quelle abgeglichen?
 - Hat der Copy-Linter von website-design-ultra PASS gemeldet, und hast du die Muster ohne Regel-ID (Fazit-Floskel, Synonym-Wechsel) selbst gelesen?
 - Stehen alle Platzhalter in deiner Antwort an Kay?
 

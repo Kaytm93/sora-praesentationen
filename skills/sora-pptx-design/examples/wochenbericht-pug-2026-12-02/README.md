@@ -2,7 +2,7 @@
 
 Gehalten am 2. Dezember 2026. Rückmeldung von Kay: „Es hat alles sehr gut geklappt.“ Format Claude Slides, 11 Folien, etwa 10 Minuten plus Diskussion. Themen: Wahl in Spanien (außenpolitisch) und Bundeshaushalt 2027 (innenpolitisch).
 
-Nimm das Beispiel als Maßstab für Aufbau, Umfang, Interaktion und Skript. Kopier keine Inhalte: Alle Zahlen haben den Stand vom 1. Dezember 2026. Die Folien zeigen den Stand beim Vortrag. Einiges davon entspricht nicht mehr den Regeln ab Version 1.1 und 1.2, siehe unten.
+Nimm das Beispiel als Maßstab für Aufbau, Umfang, Interaktion und Skript. Kopier keine Inhalte: Alle Zahlen haben den Stand vom 1. Dezember 2026. Die Folien zeigen den Stand beim Vortrag. Einiges davon entspricht nicht mehr den Regeln ab Version 1.1, siehe unten.
 
 ## Dateien
 
@@ -51,3 +51,7 @@ Nimm das Beispiel als Maßstab für Aufbau, Umfang, Interaktion und Skript. Kopi
 
 - Fragen an die Klasse sind zuerst nur mündlich. Folie 5 hieße dann „Schulden pro Kopf“: Kay stellt die Schätzfrage mündlich und deckt dann die Zahl auf. Als Frage auf die Folie kommt sie nur, wenn Kay das freigibt.
 - Nur deutschsprachige Quellen. Die spanischen und englischen Quellen (Catalan News, democrata.es, Última Hora, La Moncloa, El Diario de Madrid, Estrella Digital) würden durch deutschsprachige Berichte ersetzt, etwa von Tagesschau, ZDF oder Deutschlandfunk.
+
+## Was ab Version 1.3 anders läuft
+
+- Auf der Quellenfolie steht der KI-Hinweis aus MUSS 13. Beim Vortrag fehlte er, Kay hat ihn am 9. Dezember 2026 nachgetragen.

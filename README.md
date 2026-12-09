@@ -1,4 +1,4 @@
-# SORA-Präsentationen v1.2.0
+# SORA-Präsentationen v1.3.0
 
 Regel- und Informationsschicht für Kays Schulpräsentationen am AEG (Q12): Wochenberichte, Referate und Seminarvorträge in jedem Fach. Das Plugin hält fest, was eine gute Präsentation ausmacht und warum. Wie sie gebaut wird, entscheidet das Modell.
 
@@ -20,6 +20,11 @@ Regel- und Informationsschicht für Kays Schulpräsentationen am AEG (Q12): Woch
 
 - **website-design-ultra** (Kays Plugin): `anti-slop` (prose-tells, locale-de, design-tells), `content-design`, der Copy-Linter und bei Bedarf `motion-system` und `immersive-3d`.
 - **pptx-Skill:** nur für den pptx-Fallback.
+
+## Neu in 1.3.0
+
+- Neue MUSS-Regel 13: Auf der Quellenfolie jedes Decks steht ein KI-Hinweis mit festem Wortlaut: „Erstellt mit Hilfe von Claude für Recherche, Folienaufbau und Notizen. Alle Angaben wurden anhand der verlinkten Quellen geprüft.“
+- Damit der zweite Satz stimmt, wird vor der Übergabe jede Angabe mit ihrer Quelle abgeglichen (Ablauf Schritt 5, Selbstcheck).
 
 ## Neu in 1.2.0
 
